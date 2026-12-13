@@ -1696,7 +1696,7 @@ Maintenance: $</field>
                         <field name="OP">AND</field>
                         <value name="A">
                           <block type="math_is_a_number" id="pcm_355">
-                            <field name="OP">BASE10</field>
+                            <field name="OP">NUMBER</field>
                             <value name="NUM">
                               <block type="component_set_get" id="pcm_354">
                                 <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
@@ -1708,7 +1708,7 @@ Maintenance: $</field>
                         </value>
                         <value name="B">
                           <block type="math_is_a_number" id="pcm_357">
-                            <field name="OP">BASE10</field>
+                            <field name="OP">NUMBER</field>
                             <value name="NUM">
                               <block type="component_set_get" id="pcm_356">
                                 <mutation component_type="TextBox" instance_name="CostInput" property_name="Text" set_or_get="get" is_generic="false" />
@@ -2941,7 +2941,7 @@ Location: </field>
         <field name="COMPONENT_SELECTOR">Notice</field>
         <value name="ARG0">
           <block type="text" id="pcm_562">
-            <field name="TEXT">Project Car Maintenance 1.0
+            <field name="TEXT">Project Car Maintenance 1.0.1
 Alexander Carvajal / COM-437
 
 Add a vehicle, save records, then tap a history row for details. Costs use USD.

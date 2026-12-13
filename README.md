@@ -4,7 +4,7 @@ An Android app built with **MIT App Inventor** for keeping vehicle maintenance a
 
 **Author:** Alexander Carvajal  
 **Course:** COM-437 — Android Programming for Beginners  
-**App version:** 1.0.0  
+**App version:** 1.0.1  
 **Updated:** December 13, 2026
 
 ## Download and open
@@ -103,6 +103,9 @@ The AIA can be edited and rebuilt directly in MIT App Inventor without local dev
 - The APK uses a development signing certificate. Do not publish it as a production Play Store release without a managed release key and required store preparation.
 
 ## Version changelog
+
+**1.0.1 patch:** Fixed decimal costs such as `25.00` being rejected by the base-10 digits-only check. Validation now uses the general number check. The regression test reproduces the prior failure and passes with the fix. Physical-phone save/reopen verification remains pending.
+
 
 | Version | Stage | Change |
 | --- | --- | --- |

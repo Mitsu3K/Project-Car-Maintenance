@@ -1,7 +1,7 @@
 # Verification record
 
 Date: December 13, 2026  
-App: Project Car Maintenance 1.0.0
+App: Project Car Maintenance 1.0.1
 
 ## Completed checks
 
@@ -13,7 +13,7 @@ App: Project Car Maintenance 1.0.0
 | Verify APK signing | PASS | Android APK verifier validates v1, v2, and v3 signatures |
 | Install and launch Android APK | PASS, initial build | APK installed and Screen1 opened on Android 6 / API 23 software emulator |
 | Capture Android UI | PASS, initial build | `app-garage-empty.png` is an actual Android screenshot |
-| Block-logic simulation | PASS, 14 tests | Tests actual BKY event flows with simulated components, as listed below |
+| Block-logic simulation | PASS, 15 tests | Tests actual BKY event flows with simulated components, as listed below |
 
 The initial emulator screenshot revealed centered Canvas labels at the left edge. The final source explicitly sets left alignment, then passed block generation, compilation, and signature verification again. The final alignment change has not received another emulator render.
 
@@ -53,3 +53,7 @@ These have not been marked passed. The emulator environment disconnected before 
 ## Scope limits
 
 No physical GPS fix, photo-provider interaction, or audible playback has been verified. No Google Play release, background sync, or cloud service is included. There is no backup/export feature or record editing in 1.0.0. Completion of these build and logic checks does not establish a 100% functionality grade.
+
+## 1.0.1 decimal validation regression
+
+A user phone screenshot confirmed installation and launch, then showed valid mileage `30000` and cost `25.00` rejected in 1.0.0. MIT runtime `is-base10?` accepts only digits, while `is-number?` accepts decimal numeric text. The Blocks OP changed from BASE10 to NUMBER. The simulator now distinguishes those operations; reproducing BASE10 rejects the reported entry, and NUMBER saves it with a $25 total. Fifteen logic tests pass. The rebuilt APK still requires a physical-phone save/reopen retest. Install this update over the existing app; it uses the same package, signing key, and TinyDB namespace.

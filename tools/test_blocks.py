@@ -50,7 +50,10 @@ class App:
   if t=='logic_negate':return not v('BOOL')
   if t=='logic_operation':return (v('A') and v('B')) if self.field(b,'OP')=='AND' else (v('A') or v('B'))
   if t=='math_is_a_number':
-   try:return math.isfinite(float(v('NUM')))
+   try:
+    raw=str(v('NUM'))
+    if self.field(b,'OP')=='BASE10':return bool(raw) and all(c in '0123456789' for c in raw)
+    return math.isfinite(float(raw))
    except (ValueError,TypeError):return False
   if t=='math_round':return round(float(v('NUM')))
   if t=='math_format_as_decimal':return f'{float(v("NUM")):.{int(v("PLACES"))}f}'
@@ -108,6 +111,8 @@ class LogicTests(unittest.TestCase):
  def test_reject_blank_and_duplicate_vehicles(self):
   self.a.add_vehicle('  ');self.a.add_vehicle('1991 Mitsubishi 3000GT');self.a.add_vehicle('1991 Mitsubishi 3000GT');self.assertEqual(len(self.a.globals['vehicles']),1)
  def test_save_requires_vehicle(self):self.a.save();self.assertEqual(len(self.a.globals['records']),0)
+ def test_reported_decimal_cost_regression(self):
+  self.a.add_vehicle('Car A');self.a.save(desc='oil change',mileage='30000',cost='25.00');self.assertEqual(len(self.a.globals['records']),1);self.assertEqual(self.a.globals['maintenanceTotal'],25)
  def test_valid_record_and_totals(self):
   self.a.add_vehicle('Car A');self.a.save();self.assertEqual(len(self.a.globals['records']),1);self.assertAlmostEqual(self.a.globals['maintenanceTotal'],49.95);self.assertEqual(self.a.sounds,1)
  def test_invalid_values_do_not_save(self):

@@ -5,6 +5,7 @@ test_location_arguments_and_stop (__main__.LogicTests.test_location_arguments_an
 test_location_timeout_and_denial (__main__.LogicTests.test_location_timeout_and_denial) ... ok
 test_navigation_stops_location (__main__.LogicTests.test_navigation_stops_location) ... ok
 test_reject_blank_and_duplicate_vehicles (__main__.LogicTests.test_reject_blank_and_duplicate_vehicles) ... ok
+test_reported_decimal_cost_regression (__main__.LogicTests.test_reported_decimal_cost_regression) ... ok
 test_restart_persistence (__main__.LogicTests.test_restart_persistence) ... ok
 test_save_requires_vehicle (__main__.LogicTests.test_save_requires_vehicle) ... ok
 test_sound_can_be_disabled (__main__.LogicTests.test_sound_can_be_disabled) ... ok
@@ -14,6 +15,6 @@ test_vehicle_filtering (__main__.LogicTests.test_vehicle_filtering) ... ok
 test_zero_cost_and_parts_total (__main__.LogicTests.test_zero_cost_and_parts_total) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.154s
+Ran 15 tests in 0.097s
 
 OK

@@ -59,7 +59,7 @@ root=C('Form','Screen1',[header,nav,label('StatusLabel','Welcome. Add your first
  C('Clock','ChartClock',TimerEnabled=True,TimerInterval=500,TimerAlwaysFires=False),C('Sound','SaveSound',Source='save.wav',MinimumInterval=250),C('LocationSensor','Location1',Enabled=False,TimeInterval=1000,DistanceInterval=0)],
  AppName='Project Car Maintenance',Title='Project Car Maintenance',Sizing='Responsive',Scrollable=True,BackgroundColor=BG,
  Theme='AppTheme.Light.DarkActionBar',PrimaryColor=NAVY,PrimaryColorDark=NAVY,AccentColor=TEAL,
- ScreenOrientation='portrait',ShowListsAsJson=True,VersionCode=1,VersionName='1.0.0',Icon='icon.png')
+ ScreenOrientation='portrait',ShowListsAsJson=True,VersionCode=2,VersionName='1.0.1',Icon='icon.png')
 # Form is special: a component metadata version is valid but root UUID is zero.
 root['Uuid']='0'
 formjson={'authURL':['ai2.appinventor.mit.edu'],'YaVersion':'240','Source':'Form','Properties':root}
@@ -70,8 +70,8 @@ assets=../assets
 source=../src
 build=../build
 icon=icon.png
-versioncode=1
-versionname=1.0.0
+versioncode=2
+versionname=1.0.1
 useslocation=True
 androidminsdk=21
 actionbar=true
@@ -135,7 +135,7 @@ def length(items):return B('lists_length',values={'LIST':items})
 def trim(v):return B('text_trim',values={'TEXT':v})
 def isempty(v):return eq(trim(v),txt(''))
 def fmt(v):return B('math_format_as_decimal',values={'NUM':v,'PLACES':num(2)})
-def validnum(v):return B('math_is_a_number',{'OP':'BASE10'},{'NUM':v})
+def validnum(v):return B('math_is_a_number',{'OP':'NUMBER'},{'NUM':v})
 def call(name,*args):
  m=E.Element('mutation',name=name)
  for i in range(len(args)):E.SubElement(m,'arg',name='arg'+str(i))
@@ -190,7 +190,7 @@ blocks.append(event('RecordsList','AfterPicking',choose(cmp('GT',prop('RecordsLi
 blocks.append(event('DeleteRecordButton','Click',choose(cmp('GT',glob('recordIndex'),num(0)),chain(setg('pendingDelete',at(B('lists_select_item',values={'LIST':glob('filtered'),'NUM':glob('recordIndex')}),1)),method('Notice','ShowChooseDialog',txt('Delete this record permanently?'),txt('Confirm deletion'),txt('Delete'),txt('Cancel'),boolean(False))))))
 # Build a retained list rather than mutate a list while iterating through it.
 blocks.append(event('Notice','AfterChoosing',choose(eq(get('choice'),txt('Delete')),chain(setg('rows',lst()),foreach('entry',glob('records'),choose(neg(eq(at(get('entry'),1),glob('pendingDelete'))),add(glob('rows'),get('entry')))),setg('records',glob('rows')),setg('pendingDelete',num(0)),call('Persist'),call('Refresh'),put('StatusLabel','Text',txt('Record deleted.'))))))
-blocks.append(event('AboutButton','Click',method('Notice','ShowMessageDialog',txt('Project Car Maintenance 1.0\nAlexander Carvajal / COM-437\n\nAdd a vehicle, save records, then tap a history row for details. Costs use USD.\n\nAll records stay on this device. Location capture is optional and stops after a fix or 20 seconds. Image attachments are copied to private app storage. Uninstalling the app clears its data. There is no cloud backup.\n\nParts notes do not certify compatibility. Verify fitment before installation.'),txt('Help and privacy'),txt('OK'))))
+blocks.append(event('AboutButton','Click',method('Notice','ShowMessageDialog',txt('Project Car Maintenance 1.0.1\nAlexander Carvajal / COM-437\n\nAdd a vehicle, save records, then tap a history row for details. Costs use USD.\n\nAll records stay on this device. Location capture is optional and stops after a fix or 20 seconds. Image attachments are copied to private app storage. Uninstalling the app clears its data. There is no cloud backup.\n\nParts notes do not certify compatibility. Verify fitment before installation.'),txt('Help and privacy'),txt('OK'))))
 blocks.append(event('ChartClock','Timer',chain(put('ChartClock','TimerEnabled',boolean(False)),call('DrawChart'))))
 blocks.append(event('Screen1','BackPressed',choose(prop('GaragePanel','Visible'),chain(call('StopLocation'),B('controls_closeApplication')),chain(call('StopLocation'),call('SwitchView',txt('garage'))))))
 blocks.append(event('Screen1','ErrorOccurred',chain(call('StopLocation'),alert(join(txt('Unable to complete this action: '),get('message'))))))
