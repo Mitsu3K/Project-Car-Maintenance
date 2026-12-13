@@ -1,152 +1,129 @@
 # Project Car Maintenance
-## Formal Project Outline Report
 
-Alexander Carvajal  
-COM-437 — Android Programming for Beginners  
-December 13, 2026  
-Documentation version 0.3
+An Android app built with **MIT App Inventor** for keeping vehicle maintenance and parts records on a phone.
 
-**Status:** Design proposal. The app has not been built.
+**Author:** Alexander Carvajal  
+**Course:** COM-437 — Android Programming for Beginners  
+**App version:** 1.0.0  
+**Updated:** December 13, 2026
 
-## I. Project description
+## Download and open
 
-### A. Purpose
+- [Installable Android APK](releases/ProjectCarMaintenance.apk)
+- [Editable MIT App Inventor project (.aia)](releases/ProjectCarMaintenance.aia)
+- [Source ZIP](releases/ProjectCarMaintenance-source.zip)
+- [APK download QR code](releases/APK-Download-QR.png)
+- [Updated formal outline report](releases/Project-Car-Maintenance-Final-Report.docx)
 
-Project Car Maintenance is a proposed Android app that would help owners of older vehicles organize repairs, maintenance history, and parts information. I chose this project because working on older cars often involves keeping track of discontinued parts and remembering what work has already been completed.
+To install, download the APK on an Android device, open it, and allow installation from that download source if Android asks. This is a signed classroom build, not a Google Play release.
 
-### B. Intended users and scope
+To edit the blocks, open https://ai2.appinventor.mit.edu/ and choose **Projects > Import project (.aia) from my computer**. Select the AIA file. Open **Designer** to view the components or **Blocks** to view and edit the logic. Use **Connect > AI Companion** for live device testing. Use the Build menu to export an APK after making changes.
 
-The initial audience is individual owners who maintain or restore their own vehicles. The first version would provide a local vehicle, maintenance, and parts log. Supplier searches, cloud backup, and automated compatibility matching would remain future work.
+## Project description and problem
 
-### C. Current status
+Owners of older cars often keep part numbers, receipts, and maintenance notes in separate places. This app keeps records associated with the vehicle they belong to. The app supports manual research notes about parts. It does not certify fitment or automatically search supplier catalogs.
 
-The project is at the documentation and design stage. I have not built the app yet. The repository initially contained a short concept README. This report expands the M5 outline and records the proposed functionality, wireframes, and remaining work. No APK, device test results, or completed software release is available.
+## Platform and architecture
 
-## II. Problem addressed
+The implementation uses MIT App Inventor Designer components and actual editable Blockly blocks. It does not wrap a website in a WebViewer. One Android screen contains three panels: Garage, Add record, and History.
 
-### A. Scattered repair information
+The front end uses arrangements, labels, buttons, text fields, a list picker, a spinner, a date picker, images, a list view, and a Canvas. The local data layer uses TinyDB. There is no cloud server, login, subscription, or background synchronization. An optional location sensor runs only while the user requests a location attachment. A timeout stops the request after approximately 20 seconds while the app remains active.
 
-A vehicle owner may keep receipts, part numbers, and repair notes in different places. This makes it difficult to review service history or find a supplier while working on a car. The proposed app would link these records to the correct vehicle.
+## Implemented functionality
 
-### B. Example use
+1. **Garage:** Add a vehicle by name and select it from the vehicle picker. Blank and exact duplicate names are rejected.
+2. **Records:** Save either a maintenance or parts entry with a date, whole-number mileage, description, USD cost, and optional notes.
+3. **Validation:** Require a selected vehicle and description. Reject nonnumeric, negative, and fractional-mileage entries. Zero cost is allowed.
+4. **History:** Show records for the selected vehicle. Tap a row to read its notes, mileage, location, and optional image.
+5. **Deletion:** Request confirmation before permanently removing a selected record. Other vehicles' records are retained.
+6. **Persistence:** Store vehicles, records, and the selected vehicle in TinyDB, including across app restarts.
+7. **Spending:** Calculate maintenance and parts totals for the selected vehicle and draw a two-bar comparison on Canvas using a common scale.
+8. **Images:** Display original car artwork and allow an optional image attachment. Copy selected attachments into private app storage.
+9. **Sound:** Play an original short sound after saving when the sound checkbox is selected.
+10. **Location:** Attach coordinates only after an explicit button press. Stop the location request after a fix, timeout, navigation, cancellation, or permission error.
 
-Before visiting a salvage yard, an owner could open a saved parts entry and review its part number, supplier notes, and possible donor vehicle. Compatibility information would remain a user-entered research note. The owner would still need to verify fitment before purchasing or installing a part.
+## How to use
 
-### C. Success criteria
+1. In **Garage**, enter a vehicle label such as `1991 Mitsubishi 3000GT` and tap **Add vehicle**.
+2. Tap **Add record**. Choose Maintenance or Part and select the service date.
+3. Enter mileage, a description or part name, and the cost in USD. Add supplier or part-number notes if useful.
+4. Optionally attach a photo or current coordinates. Neither attachment is required to save a record.
+5. Tap **Save record**. The app opens that vehicle's History.
+6. Tap a history row for details. Use **Delete selected record** and confirm only when you want to remove it.
+7. Return to Garage to view totals or choose another vehicle.
 
-A useful prototype would let a user save a maintenance entry, reopen it after restarting the app, and keep records for separate vehicles distinct. These are acceptance criteria to test, not results already achieved.
+## Rubric mapping
 
-## III. Platform
+| Required category | Actual implementation |
+| --- | --- |
+| Buttons | Add vehicle, navigate, save, cancel, attach location, delete, and help buttons |
+| Images | Original car image and icon, record image, detail image, and ImagePicker |
+| Canvas | Maintenance and parts spending bars drawn from saved data |
+| Sound | SaveSound with an original synthesized WAV and a sound checkbox |
+| Arrangements | Horizontal navigation and vertical Garage, Record, and History panels |
+| Sensors | LocationSensor with a parameterized LocationChanged event and timeout |
+| Component behaviors | Saving, filtering, drawing, attachment capture, and confirmed deletion |
+| Event handlers with arguments | LocationChanged uses latitude and longitude; AfterChoosing uses choice; PermissionDenied uses permissionName; ErrorOccurred uses message |
+| Variables | Vehicles, records, selected vehicle, filtered history, totals, date, and attachment state |
+| Procedures with parameters | SwitchView(view) and ShowDetail(entry) |
 
-### A. Target environment
+The presence of these components establishes implementation coverage. Hardware behavior and grading still depend on device checks and the instructor's evaluation.
 
-The target platform is Android on a phone or tablet. The app would support touch-based entry and offline access to previously saved records. Specific Android version support will depend on the selected development tool and testing.
+## Source layout
 
-### B. Development tool decision
+- `appinventor/src/appinventor/ai_Mitsu3K/ProjectCarMaintenance/Screen1.scm`: Designer definition.
+- `appinventor/src/appinventor/ai_Mitsu3K/ProjectCarMaintenance/Screen1.bky`: editable event, procedure, and variable blocks.
+- `appinventor/src/appinventor/ai_Mitsu3K/ProjectCarMaintenance/Screen1.yail`: code emitted by MIT's YAIL generator for the packaged build.
+- `appinventor/assets/`: original car artwork, icon, and save sound.
+- `appinventor/youngandroidproject/project.properties`: project and version settings.
+- `tools/`: source generator and block validation tooling.
+- `docs/`: prior outlines, wireframes, testing notes, and block-editor evidence.
+- `releases/`: APK, editable AIA, source ZIP, and QR code.
 
-The M5 outline proposed Android Studio, but the final rubric explicitly mentions a block editor, Canvas, sound, arrangements, and sensors. MIT App Inventor aligns with that terminology. I need to confirm the required tool with the instructor before implementation. This report does not claim that a native Java project satisfies a block-editor requirement.
+## Verification
 
-## IV. Front-end and back-end support
+The project was loaded into MIT App Inventor's open-source Blockly editor and translated with its YAIL generator. The current source contains 53 components and 584 blocks across 43 top-level stacks. Validation found no disconnected top-level expression blocks or empty value inputs.
 
-### A. Front end
+MIT's open-source build server compiled and signed the APK. Android's APK verifier confirmed its v1, v2, and v3 signatures. See `docs/TESTING.md` for the separate device-test results and limitations. Compilation and signature checks do not establish that every feature works on every Android device.
 
-The interface would include a vehicle list, vehicle details, maintenance history, an entry form, and a parts list. Clearly labeled buttons would open a selected vehicle, add an entry, save changes, or cancel. Forms would display specific messages for missing or invalid values.
+## Developer tooling
 
-### B. Local data and application logic
+The AIA can be edited and rebuilt directly in MIT App Inventor without local development tools. For the optional source-generation scripts, place a checkout of `mit-cml/appinventor-sources` beside this repository as `appinventor-toolchain`, build its component metadata and Blockly testbed with Apache Ant, and install Python CairoSVG only if regenerating missing PNG assets. `build_project.py` then regenerates the Designer and Blocks source.
 
-Each vehicle would have a unique ID. Maintenance and parts entries would store that ID so the app can display the correct history. The proposed local data layer would handle saving and retrieving records without a cloud server or account. Android Studio could use Room, which supports structured local persistence (Android Developers, n.d.). An App Inventor implementation would need an appropriate local-storage component and block logic.
+`compile_blocks.mjs` requires Playwright and a Chromium installation. Set `PCM_NODE_MODULES` to the directory containing Playwright when it is not installed locally, and `PCM_CHROME` to the Chromium executable when using a custom installation. The HTML harness loads only local MIT source files. The source ZIP is for review and editing; the AIA is the standard App Inventor import format.
 
-### C. Future services and privacy
+## Privacy and limitations
 
-Optional backup could become a later feature after a storage service and access controls are designed. A salvage-yard location feature would request location only when the user chooses to capture it. The initial design does not require continuous location tracking or uploading personal records.
+- Records and private copies of images remain on this phone. No app feature uploads them to a service.
+- Uninstalling the app clears its local data. There is no backup or export function in this release.
+- Location requires permission and a device location provider. Saving works without it.
+- Image access depends on the device's picker and storage permissions. Images copied for canceled or deleted records may remain in app storage until uninstall.
+- Vehicle names are unique labels rather than a separate VIN database. Vehicle renaming and record editing are outside this version.
+- Currency is USD and mileage uses whole miles. Cost summaries display two decimals.
+- The APK uses a development signing certificate. Do not publish it as a production Play Store release without a managed release key and required store preparation.
 
-## V. Functionality
+## Version changelog
 
-### A. Vehicle records
+| Version | Stage | Change |
+| --- | --- | --- |
+| Documentation 0.1 | Previous | Repository and initial app concept |
+| Documentation 0.2 | Previous M5 | Scope, proposed screens, validation plan, and changelog |
+| Documentation 0.3 | Previous final outline | Formal report, original wireframes, and pitch, before implementation |
+| App 1.0.0 | Current | App Inventor implementation, persistent records, spending chart, attachments, sound, location handling, and signed APK |
+| App 1.1 | Future | Consider editing records, export/backup, and usability changes after device feedback |
 
-Allow entry of year, make, model, and mileage. Validate required fields and prevent negative mileage. Use the selected vehicle ID when loading its related records.
+## Reflection
 
-### B. Maintenance and parts
-
-Allow maintenance dates, mileage, descriptions, and costs. Allow part names, part numbers, supplier information, costs, and notes. Add editing and deletion after the basic save-and-display workflow works. Reject invalid costs and explain why an entry cannot be saved.
-
-### C. Events, arguments, and variables
-
-A save action would read the entered values, pass the selected vehicle ID and record values to a validation routine, and save only valid entries. Variables would include the selected vehicle ID and current form values. If App Inventor is required, the submitted project must demonstrate actual event blocks, procedures with parameters, and variables.
-
-### D. Optional component behaviors
-
-Proposed additions include a user-selected part image, a Canvas graphic summarizing recorded spending, an optional save-confirmation sound, and user-requested location capture. These additions need implementation and testing. Including their names in this outline does not satisfy the rubric by itself.
-
-## VI. Design and wireframes
-
-### A. Screen sequence
-
-The wireframes show a user selecting a vehicle, opening its details, and entering a maintenance record. A successful save would return the user to the relevant history. Cancel would leave the stored data unchanged.
-
-### B. Visual approach
-
-Use readable labels, consistent spacing, and controls grouped by task. Display costs and mileage with clear units. Provide text confirmation so a sound is never the only way to know whether a save succeeded.
-
-### C. Wireframe status
-
-Figure 1 contains original design illustrations with sample data. The screens represent the intended interface and do not show an implemented application.
-
-![Original proposed app wireframes](https://raw.githubusercontent.com/Mitsu3K/Project-Car-Maintenance/main/docs/wireframes.svg)
-
-*Figure 1. Original wireframes with sample data, not working app screenshots.*
-
-## VII. Version changelog and progress
-
-### A. Previous documentation, version 0.1
-
-The initial repository established the project name and a short description of the car maintenance concept.
-
-### B. M5 documentation, version 0.2
-
-The M5 update expanded the scope into vehicle, maintenance, and parts records. It added proposed screens, local-storage considerations, validation requirements, and a changelog. It identified all app features as planned.
-
-### C. Current documentation, version 0.3
-
-This final-assignment outline adds a formal structure, the problem statement, platform decision, front-end and back-end support, original wireframes, and a reflection. It also identifies the rubric requirements that remain incomplete. Version 0.3 describes documentation progress, not a software release.
-
-### D. Future software milestones
-
-Confirm the development tool, build the core log, verify data persistence and validation, then implement the required components. After testing, export the APK and the correct source project format. Update the changelog with actual results before describing the program as complete.
-
-## VIII. Verification and portfolio publication
-
-### A. Verification plan
-
-Check adding and reopening a vehicle, saving maintenance under two different vehicles, required-field validation, negative-value rejection, and offline record access. Test all required UI components and event behaviors on the selected platform. Record the device or emulator and the outcome of each check.
-
-### B. Repository and Wiki
-
-Document the outline in the GitHub README and publish the outline in the repository Wiki. GitHub distinguishes the README overview from longer Wiki documentation (GitHub, n.d.). Preserve the M5 outline as a prior documentation stage and confirm that the repository meets the GitHub Classroom requirement.
-
-### C. Final portfolio files
-
-The required portfolio includes the app name, reflection, APK, source ZIP, and a QR code that points to the downloadable APK. A QR code cannot serve as a working app download until the APK exists at a stable accessible URL. These app-package items remain incomplete.
-
-### D. Links
-
-Repository: https://github.com/Mitsu3K/Project-Car-Maintenance
-README: https://github.com/Mitsu3K/Project-Car-Maintenance/blob/main/README.md
-Wiki destination: https://github.com/Mitsu3K/Project-Car-Maintenance/wiki
-Pitch presentation: https://chatgpt.com/space/page_3c516a8bf3188191b8809a326486f796
-
-## IX. Reflection and proposed next step
-
-### A. Reflection
-
-Planning this project has helped me connect a problem I encounter with older vehicles to the screens and data an app would need. The M5 outline helped narrow the initial scope. Preparing the final outline also showed me the difference between documenting a feature and demonstrating that it works.
-
-### B. Next step
-
-My next step is to confirm the development platform and build the smallest usable maintenance log. I would ask a few owners to try saving and finding records before adding more features. Any claim about demand, time saved, or willingness to pay would require feedback and evidence from that pilot.
+The outline helped me narrow the project to information I would actually use while maintaining an older vehicle. Building the blocks required me to be specific about which record belongs to which vehicle, how invalid entries should behave, and when to stop a sensor. I also learned to distinguish a successful build from a tested feature. The next step is to use the app on a physical phone and record any differences from emulator behavior.
 
 ## References
 
-Android Developers. (n.d.). Save data in a local database using Room. https://developer.android.com/training/data-storage/room
+Massachusetts Institute of Technology. (n.d.). *MIT App Inventor*. https://appinventor.mit.edu/
 
-GitHub. (n.d.). About wikis. https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis
+Massachusetts Institute of Technology. (n.d.). *Storage: TinyDB*. https://ai2.appinventor.mit.edu/reference/components/storage.html#TinyDB
+
+Massachusetts Institute of Technology. (n.d.). *Sensors: LocationSensor*. https://ai2.appinventor.mit.edu/reference/components/sensors.html#LocationSensor
+
+Massachusetts Institute of Technology. (n.d.). *App Inventor source code*. https://github.com/mit-cml/appinventor-sources
+
+All included artwork and the save sound were created for this project.

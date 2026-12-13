@@ -1,0 +1,813 @@
+#|
+$Source $Yail
+|#
+
+(define-form appinventor.ai_Mitsu3K.ProjectCarMaintenance.Screen1 Screen1 #f)
+(require <com.google.youngandroid.runtime>)
+
+(def (p$Persist )  (call-component-method 'Storage 'StoreValue (*list-for-runtime* "vehicles"  (get-var g$vehicles)) '(text any))(call-component-method 'Storage 'StoreValue (*list-for-runtime* "records"  (get-var g$records)) '(text any))(call-component-method 'Storage 'StoreValue (*list-for-runtime* "selected"  (get-var g$selected)) '(text any)))
+(def (p$StopLocation )  (set-and-coerce-property! 'Location1 'Enabled #f 'boolean)(set-and-coerce-property! 'Clock1 'TimerEnabled #f 'boolean))
+(def (p$ShowDetail $entry)  (set-and-coerce-property! 'DetailLabel 'Text (call-yail-primitive string-append (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 4) '(list number) "select list item") " / " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 3) '(list number) "select list item") "\u000aMileage: " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 5) '(list number) "select list item") " mi\u000aDescription: " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 6) '(list number) "select list item") "\u000aCost: $" (call-yail-primitive format-as-decimal (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 7) '(list number) "select list item") 2) '(number number) "format as decimal") "\u000aNotes: " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 8) '(list number) "select list item") "\u000aLocation: " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 9) '(list number) "select list item") ) '(text text text text text text text text text text text text text ) "join") 'text)(if (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 10) '(list number) "select list item") "") '(any any) "=") (begin   (set-and-coerce-property! 'DetailImage 'Picture "car.png" 'text)) (begin   (set-and-coerce-property! 'DetailImage 'Picture (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 10) '(list number) "select list item") 'text)))(set-and-coerce-property! 'DeleteRecordButton 'Enabled #t 'boolean))
+(def (p$SwitchView $view)  ((get-var p$StopLocation) )(set-and-coerce-property! 'GaragePanel 'Visible (call-yail-primitive yail-equal? (*list-for-runtime* (lexical-value $view) "garage") '(any any) "=") 'boolean)(set-and-coerce-property! 'RecordPanel 'Visible (call-yail-primitive yail-equal? (*list-for-runtime* (lexical-value $view) "record") '(any any) "=") 'boolean)(set-and-coerce-property! 'HistoryPanel 'Visible (call-yail-primitive yail-equal? (*list-for-runtime* (lexical-value $view) "history") '(any any) "=") 'boolean))
+(def (p$ClearForm )  ((get-var p$StopLocation) )(set-var! g$date (call-component-method 'Clock1 'FormatDateTime (*list-for-runtime* (call-component-method 'Clock1 'Now (*list-for-runtime*) '())  "yyyy-MM-dd") '(InstantInTime text)))(set-and-coerce-property! 'DateLabel 'Text (get-var g$date) 'text)(set-and-coerce-property! 'MileageInput 'Text "" 'text)(set-and-coerce-property! 'DescriptionInput 'Text "" 'text)(set-and-coerce-property! 'CostInput 'Text "" 'text)(set-and-coerce-property! 'NotesInput 'Text "" 'text)(set-var! g$location "")(set-var! g$photo "")(set-var! g$photoFilename "")(set-and-coerce-property! 'RecordImage 'Picture "car.png" 'text)(set-and-coerce-property! 'LocationLabel 'Text "No location attached." 'text))
+(def (p$DrawChart )  (call-component-method 'SpendingCanvas 'Clear (*list-for-runtime*) '())(set-var! g$chartScale 1)(if (call-yail-primitive > (*list-for-runtime* (get-var g$maintenanceTotal) (get-var g$chartScale)) '(number number) ">") (begin   (set-var! g$chartScale (get-var g$maintenanceTotal))))(if (call-yail-primitive > (*list-for-runtime* (get-var g$partsTotal) (get-var g$chartScale)) '(number number) ">") (begin   (set-var! g$chartScale (get-var g$partsTotal))))(set-and-coerce-property! 'SpendingCanvas 'PaintColor -14648720 'number)(call-component-method 'SpendingCanvas 'DrawText (*list-for-runtime* "Maintenance"  12  24) '(text number number))(call-component-method 'SpendingCanvas 'DrawLine (*list-for-runtime* 12  50  (call-yail-primitive + (*list-for-runtime* 12 (call-yail-primitive * (*list-for-runtime* (call-yail-primitive yail-divide (*list-for-runtime* (get-var g$maintenanceTotal) (get-var g$chartScale)) '(number number) "yail-divide") (call-yail-primitive - (*list-for-runtime* (get-property 'SpendingCanvas 'Width) 32) '(number number) "-") ) '(number number ) "*") ) '(number number ) "+")  50) '(number number number number))(set-and-coerce-property! 'SpendingCanvas 'PaintColor -4683776 'number)(call-component-method 'SpendingCanvas 'DrawText (*list-for-runtime* "Parts"  12  100) '(text number number))(call-component-method 'SpendingCanvas 'DrawLine (*list-for-runtime* 12  126  (call-yail-primitive + (*list-for-runtime* 12 (call-yail-primitive * (*list-for-runtime* (call-yail-primitive yail-divide (*list-for-runtime* (get-var g$partsTotal) (get-var g$chartScale)) '(number number) "yail-divide") (call-yail-primitive - (*list-for-runtime* (get-property 'SpendingCanvas 'Width) 32) '(number number) "-") ) '(number number ) "*") ) '(number number ) "+")  126) '(number number number number)))
+(def (p$Refresh )  (set-and-coerce-property! 'VehiclePicker 'Elements (get-var g$vehicles) 'list)(set-and-coerce-property! 'VehiclePicker 'Text (get-var g$selected) 'text)(if (call-yail-primitive yail-equal? (*list-for-runtime* (get-var g$selected) "") '(any any) "=") (begin   (set-and-coerce-property! 'VehiclePicker 'Text "Choose a vehicle" 'text)))(set-and-coerce-property! 'RecordVehicleLabel 'Text (call-yail-primitive string-append (*list-for-runtime* "Vehicle: " (get-var g$selected) ) '(text text ) "join") 'text)(set-and-coerce-property! 'HistoryVehicleLabel 'Text (call-yail-primitive string-append (*list-for-runtime* "Vehicle: " (get-var g$selected) ) '(text text ) "join") 'text)(set-var! g$filtered (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))(set-var! g$rows (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))(set-var! g$recordIndex 0)(set-var! g$maintenanceTotal 0)(set-var! g$partsTotal 0)(foreach $entry (begin   (if (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 2) '(list number) "select list item") (get-var g$selected)) '(any any) "=") (begin   (call-yail-primitive yail-list-add-to-list! (*list-for-runtime* (get-var g$filtered) (lexical-value $entry) ) '(list any ) "add items to list")(call-yail-primitive yail-list-add-to-list! (*list-for-runtime* (get-var g$rows) (call-yail-primitive string-append (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 4) '(list number) "select list item") "  " (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 3) '(list number) "select list item") "  $" (call-yail-primitive format-as-decimal (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 7) '(list number) "select list item") 2) '(number number) "format as decimal") "\u000a" (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 6) '(list number) "select list item") ) '(text text text text text text text ) "join") ) '(list any ) "add items to list")(if (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 3) '(list number) "select list item") "Maintenance") '(any any) "=") (begin   (set-var! g$maintenanceTotal (call-yail-primitive + (*list-for-runtime* (get-var g$maintenanceTotal) (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 7) '(list number) "select list item") ) '(number number ) "+"))) (begin   (set-var! g$partsTotal (call-yail-primitive + (*list-for-runtime* (get-var g$partsTotal) (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 7) '(list number) "select list item") ) '(number number ) "+"))))))) (get-var g$records))(set-and-coerce-property! 'RecordsList 'Elements (get-var g$rows) 'list)(set-and-coerce-property! 'DetailLabel 'Text "Tap a record to read its details." 'text)(set-and-coerce-property! 'DetailImage 'Picture "car.png" 'text)(set-and-coerce-property! 'DeleteRecordButton 'Enabled #f 'boolean)(set-and-coerce-property! 'SummaryLabel 'Text (call-yail-primitive string-append (*list-for-runtime* (get-var g$selected) "\u000aRecords: " (call-yail-primitive yail-list-length (*list-for-runtime* (get-var g$filtered) ) '(list) "length of list") "\u000aMaintenance: $" (call-yail-primitive format-as-decimal (*list-for-runtime* (get-var g$maintenanceTotal) 2) '(number number) "format as decimal") "    Parts: $" (call-yail-primitive format-as-decimal (*list-for-runtime* (get-var g$partsTotal) 2) '(number number) "format as decimal") ) '(text text text text text text text ) "join") 'text)((get-var p$DrawChart) ))
+(def g$vehicles (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))
+(def g$pendingDelete 0)
+(def g$records (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))
+(def g$maintenanceTotal 0)
+(def g$filtered (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))
+(def g$partsTotal 0)
+(def g$rows (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))
+(def g$chartScale 1)
+(def g$selected "")
+(def g$date "")
+(def g$location "")
+(def g$photo "")
+(def g$photoFilename "")
+(def g$recordIndex 0)
+;;; Screen1
+
+(do-after-form-creation (set-and-coerce-property! 'Screen1 'AccentColor #xFF207A70 'number)
+ (set-and-coerce-property! 'Screen1 'AppName "Project Car Maintenance" 'text)
+ (set-and-coerce-property! 'Screen1 'BackgroundColor #xFFF4F6F6 'number)
+ (set-and-coerce-property! 'Screen1 'Icon "icon.png" 'text)
+ (set-and-coerce-property! 'Screen1 'PrimaryColor #xFF142D40 'number)
+ (set-and-coerce-property! 'Screen1 'PrimaryColorDark #xFF142D40 'number)
+ (set-and-coerce-property! 'Screen1 'ScreenOrientation "portrait" 'text)
+ (set-and-coerce-property! 'Screen1 'Scrollable #t 'boolean)
+ (set-and-coerce-property! 'Screen1 'ShowListsAsJson #t 'boolean)
+ (set-and-coerce-property! 'Screen1 'Sizing "Responsive" 'text)
+ (set-and-coerce-property! 'Screen1 'Theme "AppTheme.Light.DarkActionBar" 'text)
+ (set-and-coerce-property! 'Screen1 'Title "Project Car Maintenance" 'text)
+ (set-and-coerce-property! 'Screen1 'VersionCode 1 'number)
+ (set-and-coerce-property! 'Screen1 'VersionName "1.0.0" 'text)
+)
+
+(define-event Screen1 Initialize()(set-this-form)
+    (set-var! g$vehicles (call-component-method 'Storage 'GetValue (*list-for-runtime* "vehicles"  (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list")) '(text any)))(set-var! g$records (call-component-method 'Storage 'GetValue (*list-for-runtime* "records"  (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list")) '(text any)))(set-var! g$selected (call-component-method 'Storage 'GetValue (*list-for-runtime* "selected"  "") '(text any)))((get-var p$ClearForm) )((get-var p$Refresh) )((get-var p$SwitchView) "garage"))
+(define-event Screen1 BackPressed()(set-this-form)
+    (if (get-property 'GaragePanel 'Visible) (begin   ((get-var p$StopLocation) )(call-yail-primitive close-application (*list-for-runtime* ) '() "close application")) (begin   ((get-var p$StopLocation) )((get-var p$SwitchView) "garage"))))
+(define-event Screen1 PermissionDenied($component $functionName $permissionName)(set-this-form)
+    ((get-var p$StopLocation) )(set-and-coerce-property! 'LocationLabel 'Text "Permission denied. You can still save a record without an attachment." 'text)(call-component-method 'Notice 'ShowAlert (*list-for-runtime* (call-yail-primitive string-append (*list-for-runtime* "Permission denied: " (lexical-value $permissionName) ) '(text text ) "join")) '(text)))
+(define-event Screen1 ErrorOccurred($component $functionName $errorNumber $message)(set-this-form)
+    ((get-var p$StopLocation) )(call-component-method 'Notice 'ShowAlert (*list-for-runtime* (call-yail-primitive string-append (*list-for-runtime* "Unable to complete this action: " (lexical-value $message) ) '(text text ) "join")) '(text)))
+;;; Header
+
+(add-component Screen1 com.google.appinventor.components.runtime.HorizontalArrangement Header 
+(set-and-coerce-property! 'Header 'AlignVertical 2 'number)
+
+(set-and-coerce-property! 'Header 'Height 70 'number)
+
+(set-and-coerce-property! 'Header 'Width -2 'number)
+
+)
+
+;;; Logo
+
+(add-component Header com.google.appinventor.components.runtime.Image Logo 
+(set-and-coerce-property! 'Logo 'Height 48 'number)
+
+(set-and-coerce-property! 'Logo 'Picture "car.png" 'text)
+
+(set-and-coerce-property! 'Logo 'Width 60 'number)
+
+)
+
+;;; AppTitle
+
+(add-component Header com.google.appinventor.components.runtime.Label AppTitle 
+(set-and-coerce-property! 'AppTitle 'FontBold #t 'boolean)
+
+(set-and-coerce-property! 'AppTitle 'FontSize 19 'number)
+
+(set-and-coerce-property! 'AppTitle 'Text "PROJECT CAR\u000aMAINTENANCE" 'text)
+
+(set-and-coerce-property! 'AppTitle 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'AppTitle 'Width -2 'number)
+
+)
+
+;;; Navigation
+
+(add-component Screen1 com.google.appinventor.components.runtime.HorizontalArrangement Navigation 
+(set-and-coerce-property! 'Navigation 'Width -2 'number)
+
+)
+
+;;; GarageButton
+
+(add-component Navigation com.google.appinventor.components.runtime.Button GarageButton 
+(set-and-coerce-property! 'GarageButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'GarageButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'GarageButton 'Height 48 'number)
+
+(set-and-coerce-property! 'GarageButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'GarageButton 'Text "Garage" 'text)
+
+(set-and-coerce-property! 'GarageButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'GarageButton 'Width -1033 'number)
+
+)
+
+(define-event GarageButton Click()(set-this-form)
+    ((get-var p$Refresh) )((get-var p$SwitchView) "garage"))
+;;; NewButton
+
+(add-component Navigation com.google.appinventor.components.runtime.Button NewButton 
+(set-and-coerce-property! 'NewButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'NewButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'NewButton 'Height 48 'number)
+
+(set-and-coerce-property! 'NewButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'NewButton 'Text "Add record" 'text)
+
+(set-and-coerce-property! 'NewButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'NewButton 'Width -1033 'number)
+
+)
+
+(define-event NewButton Click()(set-this-form)
+    (if (call-yail-primitive yail-equal? (*list-for-runtime* (get-var g$selected) "") '(any any) "=") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Add and choose a vehicle in Garage first.") '(text))) (begin   ((get-var p$ClearForm) )((get-var p$SwitchView) "record"))))
+;;; HistoryButton
+
+(add-component Navigation com.google.appinventor.components.runtime.Button HistoryButton 
+(set-and-coerce-property! 'HistoryButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'HistoryButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'HistoryButton 'Height 48 'number)
+
+(set-and-coerce-property! 'HistoryButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'HistoryButton 'Text "History" 'text)
+
+(set-and-coerce-property! 'HistoryButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'HistoryButton 'Width -1033 'number)
+
+)
+
+(define-event HistoryButton Click()(set-this-form)
+    ((get-var p$Refresh) )((get-var p$SwitchView) "history"))
+;;; StatusLabel
+
+(add-component Screen1 com.google.appinventor.components.runtime.Label StatusLabel 
+(set-and-coerce-property! 'StatusLabel 'FontSize 14 'number)
+
+(set-and-coerce-property! 'StatusLabel 'Text "Welcome. Add your first vehicle to get started." 'text)
+
+(set-and-coerce-property! 'StatusLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'StatusLabel 'Width -2 'number)
+
+)
+
+;;; GaragePanel
+
+(add-component Screen1 com.google.appinventor.components.runtime.VerticalArrangement GaragePanel 
+(set-and-coerce-property! 'GaragePanel 'AlignHorizontal 1 'number)
+
+(set-and-coerce-property! 'GaragePanel 'Width -2 'number)
+
+)
+
+;;; GarageTitle
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label GarageTitle 
+(set-and-coerce-property! 'GarageTitle 'FontBold #t 'boolean)
+
+(set-and-coerce-property! 'GarageTitle 'FontSize 22 'number)
+
+(set-and-coerce-property! 'GarageTitle 'Text "Your garage" 'text)
+
+(set-and-coerce-property! 'GarageTitle 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'GarageTitle 'Width -2 'number)
+
+)
+
+;;; GarageHelp
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label GarageHelp 
+(set-and-coerce-property! 'GarageHelp 'FontSize 16 'number)
+
+(set-and-coerce-property! 'GarageHelp 'Text "Add a vehicle, then select it to view its history." 'text)
+
+(set-and-coerce-property! 'GarageHelp 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'GarageHelp 'Width -2 'number)
+
+)
+
+;;; VehicleInput
+
+(add-component GaragePanel com.google.appinventor.components.runtime.TextBox VehicleInput 
+(set-and-coerce-property! 'VehicleInput 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'VehicleInput 'FontSize 16 'number)
+
+(set-and-coerce-property! 'VehicleInput 'Hint "Vehicle name: e.g. 1991 Mitsubishi 3000GT" 'text)
+
+(set-and-coerce-property! 'VehicleInput 'Width -2 'number)
+
+)
+
+;;; AddVehicleButton
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Button AddVehicleButton 
+(set-and-coerce-property! 'AddVehicleButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'AddVehicleButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'AddVehicleButton 'Height 48 'number)
+
+(set-and-coerce-property! 'AddVehicleButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'AddVehicleButton 'Text "Add vehicle" 'text)
+
+(set-and-coerce-property! 'AddVehicleButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'AddVehicleButton 'Width -2 'number)
+
+)
+
+(define-event AddVehicleButton Click()(set-this-form)
+    (if (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive string-trim (*list-for-runtime* (get-property 'VehicleInput 'Text)) '(text) "trim") "") '(any any) "=") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Enter a vehicle name, including its year, make, and model.") '(text))) (begin   (if (call-yail-primitive yail-list-member? (*list-for-runtime* (call-yail-primitive string-trim (*list-for-runtime* (get-property 'VehicleInput 'Text)) '(text) "trim") (get-var g$vehicles)) '(any list) "is in list?") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "That vehicle already exists. Choose it from the list.") '(text))) (begin   (call-yail-primitive yail-list-add-to-list! (*list-for-runtime* (get-var g$vehicles) (call-yail-primitive string-trim (*list-for-runtime* (get-property 'VehicleInput 'Text)) '(text) "trim") ) '(list any ) "add items to list")(set-var! g$selected (call-yail-primitive string-trim (*list-for-runtime* (get-property 'VehicleInput 'Text)) '(text) "trim"))(set-and-coerce-property! 'VehicleInput 'Text "" 'text)((get-var p$Persist) )((get-var p$Refresh) )(set-and-coerce-property! 'StatusLabel 'Text "Vehicle added. Select Add record to begin." 'text))))))
+;;; VehiclePicker
+
+(add-component GaragePanel com.google.appinventor.components.runtime.ListPicker VehiclePicker 
+(set-and-coerce-property! 'VehiclePicker 'BackgroundColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'VehiclePicker 'FontSize 17 'number)
+
+(set-and-coerce-property! 'VehiclePicker 'Height 50 'number)
+
+(set-and-coerce-property! 'VehiclePicker 'Text "Choose a vehicle" 'text)
+
+(set-and-coerce-property! 'VehiclePicker 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'VehiclePicker 'Width -2 'number)
+
+)
+
+(define-event VehiclePicker AfterPicking()(set-this-form)
+    (set-var! g$selected (get-property 'VehiclePicker 'Selection))((get-var p$Persist) )((get-var p$Refresh) ))
+;;; SummaryLabel
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label SummaryLabel 
+(set-and-coerce-property! 'SummaryLabel 'FontSize 16 'number)
+
+(set-and-coerce-property! 'SummaryLabel 'Text "No vehicle selected." 'text)
+
+(set-and-coerce-property! 'SummaryLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'SummaryLabel 'Width -2 'number)
+
+)
+
+;;; ChartTitle
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label ChartTitle 
+(set-and-coerce-property! 'ChartTitle 'FontBold #t 'boolean)
+
+(set-and-coerce-property! 'ChartTitle 'FontSize 18 'number)
+
+(set-and-coerce-property! 'ChartTitle 'Text "Recorded spending in USD" 'text)
+
+(set-and-coerce-property! 'ChartTitle 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'ChartTitle 'Width -2 'number)
+
+)
+
+;;; SpendingCanvas
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Canvas SpendingCanvas 
+(set-and-coerce-property! 'SpendingCanvas 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'FontSize 14 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'Height 170 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'LineWidth 24 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'PaintColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'TextAlignment 0 'number)
+
+(set-and-coerce-property! 'SpendingCanvas 'Width -2 'number)
+
+)
+
+;;; ChartCaption
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label ChartCaption 
+(set-and-coerce-property! 'ChartCaption 'FontSize 13 'number)
+
+(set-and-coerce-property! 'ChartCaption 'Text "Maintenance is teal. Parts are gold. Bars share the same scale." 'text)
+
+(set-and-coerce-property! 'ChartCaption 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'ChartCaption 'Width -2 'number)
+
+)
+
+;;; SoundSwitch
+
+(add-component GaragePanel com.google.appinventor.components.runtime.CheckBox SoundSwitch 
+(set-and-coerce-property! 'SoundSwitch 'Checked #t 'boolean)
+
+(set-and-coerce-property! 'SoundSwitch 'FontSize 15 'number)
+
+(set-and-coerce-property! 'SoundSwitch 'Text "Play a short sound after saving" 'text)
+
+)
+
+;;; PrivacyLabel
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Label PrivacyLabel 
+(set-and-coerce-property! 'PrivacyLabel 'FontSize 13 'number)
+
+(set-and-coerce-property! 'PrivacyLabel 'Text "Records stay on this phone. No account or cloud service. Uninstalling clears records." 'text)
+
+(set-and-coerce-property! 'PrivacyLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'PrivacyLabel 'Width -2 'number)
+
+)
+
+;;; AboutButton
+
+(add-component GaragePanel com.google.appinventor.components.runtime.Button AboutButton 
+(set-and-coerce-property! 'AboutButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'AboutButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'AboutButton 'Height 48 'number)
+
+(set-and-coerce-property! 'AboutButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'AboutButton 'Text "Help and privacy" 'text)
+
+(set-and-coerce-property! 'AboutButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'AboutButton 'Width -2 'number)
+
+)
+
+(define-event AboutButton Click()(set-this-form)
+    (call-component-method 'Notice 'ShowMessageDialog (*list-for-runtime* "Project Car Maintenance 1.0\u000aAlexander Carvajal / COM-437\u000a\u000aAdd a vehicle, save records, then tap a history row for details. Costs use USD.\u000a\u000aAll records stay on this device. Location capture is optional and stops after a fix or 20 seconds. Image attachments are copied to private app storage. Uninstalling the app clears its data. There is no cloud backup.\u000a\u000aParts notes do not certify compatibility. Verify fitment before installation."  "Help and privacy"  "OK") '(text text text)))
+;;; RecordPanel
+
+(add-component Screen1 com.google.appinventor.components.runtime.VerticalArrangement RecordPanel 
+(set-and-coerce-property! 'RecordPanel 'AlignHorizontal 1 'number)
+
+(set-and-coerce-property! 'RecordPanel 'Visible #f 'boolean)
+
+(set-and-coerce-property! 'RecordPanel 'Width -2 'number)
+
+)
+
+;;; FormTitle
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Label FormTitle 
+(set-and-coerce-property! 'FormTitle 'FontBold #t 'boolean)
+
+(set-and-coerce-property! 'FormTitle 'FontSize 22 'number)
+
+(set-and-coerce-property! 'FormTitle 'Text "Add a record" 'text)
+
+(set-and-coerce-property! 'FormTitle 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'FormTitle 'Width -2 'number)
+
+)
+
+;;; RecordVehicleLabel
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Label RecordVehicleLabel 
+(set-and-coerce-property! 'RecordVehicleLabel 'FontSize 16 'number)
+
+(set-and-coerce-property! 'RecordVehicleLabel 'Text "Select a vehicle in Garage first." 'text)
+
+(set-and-coerce-property! 'RecordVehicleLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'RecordVehicleLabel 'Width -2 'number)
+
+)
+
+;;; TypeSpinner
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Spinner TypeSpinner 
+(set-and-coerce-property! 'TypeSpinner 'ElementsFromString "Maintenance,Part" 'text)
+
+(set-and-coerce-property! 'TypeSpinner 'FontSize 16 'number)
+
+(set-and-coerce-property! 'TypeSpinner 'Height 48 'number)
+
+(set-and-coerce-property! 'TypeSpinner 'Width -2 'number)
+
+)
+
+;;; ServiceDate
+
+(add-component RecordPanel com.google.appinventor.components.runtime.DatePicker ServiceDate 
+(set-and-coerce-property! 'ServiceDate 'FontSize 16 'number)
+
+(set-and-coerce-property! 'ServiceDate 'Height 48 'number)
+
+(set-and-coerce-property! 'ServiceDate 'Text "Choose service date" 'text)
+
+(set-and-coerce-property! 'ServiceDate 'Width -2 'number)
+
+)
+
+(define-event ServiceDate AfterDateSet()(set-this-form)
+    (set-var! g$date (call-component-method 'Clock1 'FormatDateTime (*list-for-runtime* (get-property 'ServiceDate 'Instant)  "yyyy-MM-dd") '(InstantInTime text)))(set-and-coerce-property! 'DateLabel 'Text (get-var g$date) 'text))
+;;; DateLabel
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Label DateLabel 
+(set-and-coerce-property! 'DateLabel 'FontSize 16 'number)
+
+(set-and-coerce-property! 'DateLabel 'Text "Date" 'text)
+
+(set-and-coerce-property! 'DateLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'DateLabel 'Width -2 'number)
+
+)
+
+;;; MileageInput
+
+(add-component RecordPanel com.google.appinventor.components.runtime.TextBox MileageInput 
+(set-and-coerce-property! 'MileageInput 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'MileageInput 'FontSize 16 'number)
+
+(set-and-coerce-property! 'MileageInput 'Hint "Mileage (whole miles)" 'text)
+
+(set-and-coerce-property! 'MileageInput 'NumbersOnly #t 'boolean)
+
+(set-and-coerce-property! 'MileageInput 'Width -2 'number)
+
+)
+
+;;; DescriptionInput
+
+(add-component RecordPanel com.google.appinventor.components.runtime.TextBox DescriptionInput 
+(set-and-coerce-property! 'DescriptionInput 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'DescriptionInput 'FontSize 16 'number)
+
+(set-and-coerce-property! 'DescriptionInput 'Height 82 'number)
+
+(set-and-coerce-property! 'DescriptionInput 'Hint "Repair description or part name" 'text)
+
+(set-and-coerce-property! 'DescriptionInput 'MultiLine #t 'boolean)
+
+(set-and-coerce-property! 'DescriptionInput 'Width -2 'number)
+
+)
+
+;;; CostInput
+
+(add-component RecordPanel com.google.appinventor.components.runtime.TextBox CostInput 
+(set-and-coerce-property! 'CostInput 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'CostInput 'FontSize 16 'number)
+
+(set-and-coerce-property! 'CostInput 'Hint "Cost in USD (e.g. 49.95)" 'text)
+
+(set-and-coerce-property! 'CostInput 'NumbersOnly #t 'boolean)
+
+(set-and-coerce-property! 'CostInput 'Width -2 'number)
+
+)
+
+;;; NotesInput
+
+(add-component RecordPanel com.google.appinventor.components.runtime.TextBox NotesInput 
+(set-and-coerce-property! 'NotesInput 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'NotesInput 'FontSize 16 'number)
+
+(set-and-coerce-property! 'NotesInput 'Height 74 'number)
+
+(set-and-coerce-property! 'NotesInput 'Hint "Part number, supplier, and notes" 'text)
+
+(set-and-coerce-property! 'NotesInput 'MultiLine #t 'boolean)
+
+(set-and-coerce-property! 'NotesInput 'Width -2 'number)
+
+)
+
+;;; CaptureLocationButton
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Button CaptureLocationButton 
+(set-and-coerce-property! 'CaptureLocationButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'CaptureLocationButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'CaptureLocationButton 'Height 48 'number)
+
+(set-and-coerce-property! 'CaptureLocationButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'CaptureLocationButton 'Text "Attach current location (optional)" 'text)
+
+(set-and-coerce-property! 'CaptureLocationButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'CaptureLocationButton 'Width -2 'number)
+
+)
+
+(define-event CaptureLocationButton Click()(set-this-form)
+    (set-var! g$location "")(set-and-coerce-property! 'LocationLabel 'Text "Waiting for location (up to 20 seconds)..." 'text)(set-and-coerce-property! 'Location1 'Enabled #t 'boolean)(set-and-coerce-property! 'Clock1 'TimerEnabled #t 'boolean))
+;;; LocationLabel
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Label LocationLabel 
+(set-and-coerce-property! 'LocationLabel 'FontSize 13 'number)
+
+(set-and-coerce-property! 'LocationLabel 'Text "No location attached." 'text)
+
+(set-and-coerce-property! 'LocationLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'LocationLabel 'Width -2 'number)
+
+)
+
+;;; PhotoPicker
+
+(add-component RecordPanel com.google.appinventor.components.runtime.ImagePicker PhotoPicker 
+(set-and-coerce-property! 'PhotoPicker 'FontSize 15 'number)
+
+(set-and-coerce-property! 'PhotoPicker 'Height 48 'number)
+
+(set-and-coerce-property! 'PhotoPicker 'Text "Attach part / receipt image (optional)" 'text)
+
+(set-and-coerce-property! 'PhotoPicker 'Width -2 'number)
+
+)
+
+(define-event PhotoPicker AfterPicking()(set-this-form)
+    (set-var! g$photoFilename (call-yail-primitive string-append (*list-for-runtime* "photos/" (call-component-method 'Clock1 'SystemTime (*list-for-runtime*) '()) ".jpg" ) '(text text text ) "join"))(if (call-component-method-with-blocking-continuation 'ImageFiles 'CopyFile (*list-for-runtime* (static-field com.google.appinventor.components.common.FileScope "Shared")  (call-yail-primitive string-replace-all (*list-for-runtime* (call-yail-primitive string-append (*list-for-runtime* "file://" (get-property 'PhotoPicker 'Selection) ) '(text text ) "join") (call-component-method 'ImageFiles 'MakeFullPath (*list-for-runtime* (static-field com.google.appinventor.components.common.FileScope "Shared")  "") '(com.google.appinventor.components.common.FileScopeEnum text)) "") '(text text text) "replace all")  (static-field com.google.appinventor.components.common.FileScope "Private")  (get-var g$photoFilename)) '(com.google.appinventor.components.common.FileScopeEnum text com.google.appinventor.components.common.FileScopeEnum text)) (begin   (set-var! g$photo (call-component-method 'ImageFiles 'MakeFullPath (*list-for-runtime* (static-field com.google.appinventor.components.common.FileScope "Private")  (get-var g$photoFilename)) '(com.google.appinventor.components.common.FileScopeEnum text)))(set-and-coerce-property! 'RecordImage 'Picture (get-var g$photo) 'text)) (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Could not save the image. Try another image or save without it.") '(text)))))
+;;; RecordImage
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Image RecordImage 
+(set-and-coerce-property! 'RecordImage 'Height 150 'number)
+
+(set-and-coerce-property! 'RecordImage 'Picture "car.png" 'text)
+
+(set-and-coerce-property! 'RecordImage 'ScalePictureToFit #t 'boolean)
+
+(set-and-coerce-property! 'RecordImage 'Width -2 'number)
+
+)
+
+;;; ClearAttachmentsButton
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Button ClearAttachmentsButton 
+(set-and-coerce-property! 'ClearAttachmentsButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'Height 48 'number)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'Text "Clear attachments" 'text)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'ClearAttachmentsButton 'Width -2 'number)
+
+)
+
+(define-event ClearAttachmentsButton Click()(set-this-form)
+    ((get-var p$StopLocation) )(set-var! g$photo "")(set-var! g$photoFilename "")(set-var! g$location "")(set-and-coerce-property! 'RecordImage 'Picture "car.png" 'text)(set-and-coerce-property! 'LocationLabel 'Text "No location attached." 'text))
+;;; SaveRecordButton
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Button SaveRecordButton 
+(set-and-coerce-property! 'SaveRecordButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'SaveRecordButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'SaveRecordButton 'Height 48 'number)
+
+(set-and-coerce-property! 'SaveRecordButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'SaveRecordButton 'Text "Save record" 'text)
+
+(set-and-coerce-property! 'SaveRecordButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'SaveRecordButton 'Width -2 'number)
+
+)
+
+(define-event SaveRecordButton Click()(set-this-form)
+    (if (call-yail-primitive yail-equal? (*list-for-runtime* (get-var g$selected) "") '(any any) "=") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Select a vehicle first.") '(text))) (begin   (if (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive string-trim (*list-for-runtime* (get-property 'DescriptionInput 'Text)) '(text) "trim") "") '(any any) "=") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Enter a description or part name.") '(text))) (begin   (if (call-yail-primitive yail-not (*list-for-runtime* (and-delayed (call-yail-primitive is-base10? (*list-for-runtime* (get-property 'MileageInput 'Text)) '(text) "is base10?") (call-yail-primitive is-base10? (*list-for-runtime* (get-property 'CostInput 'Text)) '(text) "is base10?"))) '(boolean) "not") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Mileage and cost must be decimal numbers. Use 0 for a free item.") '(text))) (begin   (if (or-delayed (call-yail-primitive < (*list-for-runtime* (get-property 'MileageInput 'Text) 0) '(number number) "<") (call-yail-primitive < (*list-for-runtime* (get-property 'CostInput 'Text) 0) '(number number) "<")) (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Mileage and cost cannot be negative.") '(text))) (begin   (if (call-yail-primitive yail-not (*list-for-runtime* (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive yail-round (*list-for-runtime* (get-property 'MileageInput 'Text)) '(number) "round") (call-yail-primitive + (*list-for-runtime* 0 (get-property 'MileageInput 'Text) ) '(number number ) "+")) '(any any) "=")) '(boolean) "not") (begin   (call-component-method 'Notice 'ShowAlert (*list-for-runtime* "Mileage must be a whole number of miles.") '(text))) (begin   (call-yail-primitive yail-list-add-to-list! (*list-for-runtime* (get-var g$records) (call-yail-primitive make-yail-list (*list-for-runtime* (call-component-method 'Clock1 'SystemTime (*list-for-runtime*) '()) (get-var g$selected) (get-property 'TypeSpinner 'Selection) (get-var g$date) (call-yail-primitive + (*list-for-runtime* 0 (get-property 'MileageInput 'Text) ) '(number number ) "+") (call-yail-primitive string-trim (*list-for-runtime* (get-property 'DescriptionInput 'Text)) '(text) "trim") (call-yail-primitive + (*list-for-runtime* 0 (get-property 'CostInput 'Text) ) '(number number ) "+") (call-yail-primitive string-trim (*list-for-runtime* (get-property 'NotesInput 'Text)) '(text) "trim") (get-var g$location) (get-var g$photo) ) '(any any any any any any any any any any ) "make a list") ) '(list any ) "add items to list")((get-var p$Persist) )(if (get-property 'SoundSwitch 'Checked) (begin   (call-component-method 'SaveSound 'Play (*list-for-runtime*) '())))((get-var p$ClearForm) )((get-var p$Refresh) )((get-var p$SwitchView) "history")(set-and-coerce-property! 'StatusLabel 'Text "Record saved on this phone." 'text))))))))))))
+;;; CancelRecordButton
+
+(add-component RecordPanel com.google.appinventor.components.runtime.Button CancelRecordButton 
+(set-and-coerce-property! 'CancelRecordButton 'BackgroundColor #xFF207A70 'number)
+
+(set-and-coerce-property! 'CancelRecordButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'CancelRecordButton 'Height 48 'number)
+
+(set-and-coerce-property! 'CancelRecordButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'CancelRecordButton 'Text "Cancel" 'text)
+
+(set-and-coerce-property! 'CancelRecordButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'CancelRecordButton 'Width -2 'number)
+
+)
+
+(define-event CancelRecordButton Click()(set-this-form)
+    ((get-var p$ClearForm) )((get-var p$SwitchView) "garage"))
+;;; HistoryPanel
+
+(add-component Screen1 com.google.appinventor.components.runtime.VerticalArrangement HistoryPanel 
+(set-and-coerce-property! 'HistoryPanel 'AlignHorizontal 1 'number)
+
+(set-and-coerce-property! 'HistoryPanel 'Visible #f 'boolean)
+
+(set-and-coerce-property! 'HistoryPanel 'Width -2 'number)
+
+)
+
+;;; HistoryTitle
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.Label HistoryTitle 
+(set-and-coerce-property! 'HistoryTitle 'FontBold #t 'boolean)
+
+(set-and-coerce-property! 'HistoryTitle 'FontSize 22 'number)
+
+(set-and-coerce-property! 'HistoryTitle 'Text "Saved records" 'text)
+
+(set-and-coerce-property! 'HistoryTitle 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'HistoryTitle 'Width -2 'number)
+
+)
+
+;;; HistoryVehicleLabel
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.Label HistoryVehicleLabel 
+(set-and-coerce-property! 'HistoryVehicleLabel 'FontSize 16 'number)
+
+(set-and-coerce-property! 'HistoryVehicleLabel 'Text "Select a vehicle in Garage first." 'text)
+
+(set-and-coerce-property! 'HistoryVehicleLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'HistoryVehicleLabel 'Width -2 'number)
+
+)
+
+;;; RecordsList
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.ListView RecordsList 
+(set-and-coerce-property! 'RecordsList 'BackgroundColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'RecordsList 'Height 250 'number)
+
+(set-and-coerce-property! 'RecordsList 'ShowFilterBar #t 'boolean)
+
+(set-and-coerce-property! 'RecordsList 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'RecordsList 'TextSize 16 'number)
+
+(set-and-coerce-property! 'RecordsList 'Width -2 'number)
+
+)
+
+(define-event RecordsList AfterPicking()(set-this-form)
+    (if (call-yail-primitive > (*list-for-runtime* (get-property 'RecordsList 'SelectionIndex) 0) '(number number) ">") (begin   (set-var! g$recordIndex (get-property 'RecordsList 'SelectionIndex))((get-var p$ShowDetail) (call-yail-primitive yail-list-get-item (*list-for-runtime* (get-var g$filtered) (get-var g$recordIndex)) '(list number) "select list item")))))
+;;; DetailLabel
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.Label DetailLabel 
+(set-and-coerce-property! 'DetailLabel 'FontSize 16 'number)
+
+(set-and-coerce-property! 'DetailLabel 'Text "Tap a record to read its details." 'text)
+
+(set-and-coerce-property! 'DetailLabel 'TextColor #xFF142D40 'number)
+
+(set-and-coerce-property! 'DetailLabel 'Width -2 'number)
+
+)
+
+;;; DetailImage
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.Image DetailImage 
+(set-and-coerce-property! 'DetailImage 'Height 160 'number)
+
+(set-and-coerce-property! 'DetailImage 'Picture "car.png" 'text)
+
+(set-and-coerce-property! 'DetailImage 'ScalePictureToFit #t 'boolean)
+
+(set-and-coerce-property! 'DetailImage 'Width -2 'number)
+
+)
+
+;;; DeleteRecordButton
+
+(add-component HistoryPanel com.google.appinventor.components.runtime.Button DeleteRecordButton 
+(set-and-coerce-property! 'DeleteRecordButton 'BackgroundColor #xFF9D3939 'number)
+
+(set-and-coerce-property! 'DeleteRecordButton 'FontSize 16 'number)
+
+(set-and-coerce-property! 'DeleteRecordButton 'Height 48 'number)
+
+(set-and-coerce-property! 'DeleteRecordButton 'Shape 1 'number)
+
+(set-and-coerce-property! 'DeleteRecordButton 'Text "Delete selected record" 'text)
+
+(set-and-coerce-property! 'DeleteRecordButton 'TextColor #xFFFFFFFF 'number)
+
+(set-and-coerce-property! 'DeleteRecordButton 'Width -2 'number)
+
+)
+
+(define-event DeleteRecordButton Click()(set-this-form)
+    (if (call-yail-primitive > (*list-for-runtime* (get-var g$recordIndex) 0) '(number number) ">") (begin   (set-var! g$pendingDelete (call-yail-primitive yail-list-get-item (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (get-var g$filtered) (get-var g$recordIndex)) '(list number) "select list item") 1) '(list number) "select list item"))(call-component-method 'Notice 'ShowChooseDialog (*list-for-runtime* "Delete this record permanently?"  "Confirm deletion"  "Delete"  "Cancel"  #f) '(text text text text boolean)))))
+;;; ImageFiles
+
+(add-component Screen1 com.google.appinventor.components.runtime.File ImageFiles 
+(set-and-coerce-property! 'ImageFiles 'DefaultScope "Private" 'com.google.appinventor.components.common.FileScopeEnum)
+
+)
+
+;;; Storage
+
+(add-component Screen1 com.google.appinventor.components.runtime.TinyDB Storage 
+(set-and-coerce-property! 'Storage 'Namespace "ProjectCarMaintenance_v1" 'text)
+
+)
+
+;;; Notice
+
+(add-component Screen1 com.google.appinventor.components.runtime.Notifier Notice 
+)
+
+(define-event Notice AfterChoosing($choice)(set-this-form)
+    (if (call-yail-primitive yail-equal? (*list-for-runtime* (lexical-value $choice) "Delete") '(any any) "=") (begin   (set-var! g$rows (call-yail-primitive make-yail-list (*list-for-runtime* ) '() "make a list"))(foreach $entry (begin   (if (call-yail-primitive yail-not (*list-for-runtime* (call-yail-primitive yail-equal? (*list-for-runtime* (call-yail-primitive yail-list-get-item (*list-for-runtime* (lexical-value $entry) 1) '(list number) "select list item") (get-var g$pendingDelete)) '(any any) "=")) '(boolean) "not") (begin   (call-yail-primitive yail-list-add-to-list! (*list-for-runtime* (get-var g$rows) (lexical-value $entry) ) '(list any ) "add items to list")))) (get-var g$records))(set-var! g$records (get-var g$rows))(set-var! g$pendingDelete 0)((get-var p$Persist) )((get-var p$Refresh) )(set-and-coerce-property! 'StatusLabel 'Text "Record deleted." 'text))))
+;;; Clock1
+
+(add-component Screen1 com.google.appinventor.components.runtime.Clock Clock1 
+(set-and-coerce-property! 'Clock1 'TimerAlwaysFires #f 'boolean)
+
+(set-and-coerce-property! 'Clock1 'TimerEnabled #f 'boolean)
+
+(set-and-coerce-property! 'Clock1 'TimerInterval 20000 'number)
+
+)
+
+(define-event Clock1 Timer()(set-this-form)
+    ((get-var p$StopLocation) )(set-and-coerce-property! 'LocationLabel 'Text "No location received. Turn on device location and try again, or save without it." 'text))
+;;; ChartClock
+
+(add-component Screen1 com.google.appinventor.components.runtime.Clock ChartClock 
+(set-and-coerce-property! 'ChartClock 'TimerAlwaysFires #f 'boolean)
+
+(set-and-coerce-property! 'ChartClock 'TimerEnabled #t 'boolean)
+
+(set-and-coerce-property! 'ChartClock 'TimerInterval 500 'number)
+
+)
+
+(define-event ChartClock Timer()(set-this-form)
+    (set-and-coerce-property! 'ChartClock 'TimerEnabled #f 'boolean)((get-var p$DrawChart) ))
+;;; SaveSound
+
+(add-component Screen1 com.google.appinventor.components.runtime.Sound SaveSound 
+(set-and-coerce-property! 'SaveSound 'MinimumInterval 250 'number)
+
+(set-and-coerce-property! 'SaveSound 'Source "save.wav" 'text)
+
+)
+
+;;; Location1
+
+(add-component Screen1 com.google.appinventor.components.runtime.LocationSensor Location1 
+(set-and-coerce-property! 'Location1 'DistanceInterval 0 'number)
+
+(set-and-coerce-property! 'Location1 'Enabled #f 'boolean)
+
+(set-and-coerce-property! 'Location1 'TimeInterval 1000 'number)
+
+)
+
+(define-event Location1 LocationChanged($latitude $longitude $altitude $speed)(set-this-form)
+    (set-var! g$location (call-yail-primitive string-append (*list-for-runtime* (lexical-value $latitude) ", " (lexical-value $longitude) ) '(text text text ) "join"))(set-and-coerce-property! 'LocationLabel 'Text (call-yail-primitive string-append (*list-for-runtime* "Attached coordinates: " (get-var g$location) ) '(text text ) "join") 'text)((get-var p$StopLocation) ))
+(init-runtime)

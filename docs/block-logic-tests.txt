@@ -1,0 +1,19 @@
+test_deletion_cancel_then_confirm_retains_other_vehicle (__main__.LogicTests.test_deletion_cancel_then_confirm_retains_other_vehicle) ... ok
+test_image_copied_to_private_path (__main__.LogicTests.test_image_copied_to_private_path) ... ok
+test_invalid_values_do_not_save (__main__.LogicTests.test_invalid_values_do_not_save) ... ok
+test_location_arguments_and_stop (__main__.LogicTests.test_location_arguments_and_stop) ... ok
+test_location_timeout_and_denial (__main__.LogicTests.test_location_timeout_and_denial) ... ok
+test_navigation_stops_location (__main__.LogicTests.test_navigation_stops_location) ... ok
+test_reject_blank_and_duplicate_vehicles (__main__.LogicTests.test_reject_blank_and_duplicate_vehicles) ... ok
+test_restart_persistence (__main__.LogicTests.test_restart_persistence) ... ok
+test_save_requires_vehicle (__main__.LogicTests.test_save_requires_vehicle) ... ok
+test_sound_can_be_disabled (__main__.LogicTests.test_sound_can_be_disabled) ... ok
+test_start_empty_and_no_division_by_zero (__main__.LogicTests.test_start_empty_and_no_division_by_zero) ... ok
+test_valid_record_and_totals (__main__.LogicTests.test_valid_record_and_totals) ... ok
+test_vehicle_filtering (__main__.LogicTests.test_vehicle_filtering) ... ok
+test_zero_cost_and_parts_total (__main__.LogicTests.test_zero_cost_and_parts_total) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.154s
+
+OK

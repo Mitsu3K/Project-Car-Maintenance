@@ -1,0 +1,3065 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+  <block type="global_declaration" id="pcm_15" x="40" y="40">
+    <field name="NAME">vehicles</field>
+    <value name="VALUE">
+      <block type="lists_create_with" id="pcm_1">
+        <mutation items="0" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_16" x="40" y="740">
+    <field name="NAME">records</field>
+    <value name="VALUE">
+      <block type="lists_create_with" id="pcm_2">
+        <mutation items="0" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_17" x="40" y="1440">
+    <field name="NAME">filtered</field>
+    <value name="VALUE">
+      <block type="lists_create_with" id="pcm_3">
+        <mutation items="0" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_18" x="40" y="2140">
+    <field name="NAME">rows</field>
+    <value name="VALUE">
+      <block type="lists_create_with" id="pcm_4">
+        <mutation items="0" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_19" x="40" y="2840">
+    <field name="NAME">selected</field>
+    <value name="VALUE">
+      <block type="text" id="pcm_5">
+        <field name="TEXT" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_20" x="40" y="3540">
+    <field name="NAME">date</field>
+    <value name="VALUE">
+      <block type="text" id="pcm_6">
+        <field name="TEXT" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_21" x="40" y="4240">
+    <field name="NAME">location</field>
+    <value name="VALUE">
+      <block type="text" id="pcm_7">
+        <field name="TEXT" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_22" x="40" y="4940">
+    <field name="NAME">photo</field>
+    <value name="VALUE">
+      <block type="text" id="pcm_8">
+        <field name="TEXT" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_23" x="40" y="5640">
+    <field name="NAME">photoFilename</field>
+    <value name="VALUE">
+      <block type="text" id="pcm_9">
+        <field name="TEXT" />
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_24" x="40" y="6340">
+    <field name="NAME">recordIndex</field>
+    <value name="VALUE">
+      <block type="math_number" id="pcm_10">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_25" x="1840" y="40">
+    <field name="NAME">pendingDelete</field>
+    <value name="VALUE">
+      <block type="math_number" id="pcm_11">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_26" x="1840" y="740">
+    <field name="NAME">maintenanceTotal</field>
+    <value name="VALUE">
+      <block type="math_number" id="pcm_12">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_27" x="1840" y="1440">
+    <field name="NAME">partsTotal</field>
+    <value name="VALUE">
+      <block type="math_number" id="pcm_13">
+        <field name="NUM">0</field>
+      </block>
+    </value>
+  </block>
+  <block type="global_declaration" id="pcm_28" x="1840" y="2140">
+    <field name="NAME">chartScale</field>
+    <value name="VALUE">
+      <block type="math_number" id="pcm_14">
+        <field name="NUM">1</field>
+      </block>
+    </value>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_38" x="1840" y="2840">
+    <mutation />
+    <field name="NAME">Persist</field>
+    <statement name="STACK">
+      <block type="component_method" id="pcm_31">
+        <mutation component_type="TinyDB" instance_name="Storage" method_name="StoreValue" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">Storage</field>
+        <value name="ARG0">
+          <block type="text" id="pcm_29">
+            <field name="TEXT">vehicles</field>
+          </block>
+        </value>
+        <value name="ARG1">
+          <block type="lexical_variable_get" id="pcm_30">
+            <field name="VAR">global vehicles</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_method" id="pcm_34">
+            <mutation component_type="TinyDB" instance_name="Storage" method_name="StoreValue" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Storage</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_32">
+                <field name="TEXT">records</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="lexical_variable_get" id="pcm_33">
+                <field name="VAR">global records</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="pcm_37">
+                <mutation component_type="TinyDB" instance_name="Storage" method_name="StoreValue" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Storage</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_35">
+                    <field name="TEXT">selected</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="lexical_variable_get" id="pcm_36">
+                    <field name="VAR">global selected</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_43" x="1840" y="3540">
+    <mutation />
+    <field name="NAME">StopLocation</field>
+    <statement name="STACK">
+      <block type="component_set_get" id="pcm_40">
+        <mutation component_type="LocationSensor" instance_name="Location1" property_name="Enabled" set_or_get="set" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">Location1</field>
+        <field name="PROP">Enabled</field>
+        <value name="VALUE">
+          <block type="logic_boolean" id="pcm_39">
+            <field name="BOOL">FALSE</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="pcm_42">
+            <mutation component_type="Clock" instance_name="Clock1" property_name="TimerEnabled" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Clock1</field>
+            <field name="PROP">TimerEnabled</field>
+            <value name="VALUE">
+              <block type="logic_boolean" id="pcm_41">
+                <field name="BOOL">FALSE</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_57" x="1840" y="4240">
+    <mutation>
+      <arg name="view" />
+    </mutation>
+    <field name="NAME">SwitchView</field>
+    <statement name="STACK">
+      <block type="procedures_callnoreturn" id="pcm_44">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="component_set_get" id="pcm_48">
+            <mutation component_type="VerticalArrangement" instance_name="GaragePanel" property_name="Visible" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">GaragePanel</field>
+            <field name="PROP">Visible</field>
+            <value name="VALUE">
+              <block type="logic_compare" id="pcm_47">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="lexical_variable_get" id="pcm_45">
+                    <field name="VAR">view</field>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="text" id="pcm_46">
+                    <field name="TEXT">garage</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="pcm_52">
+                <mutation component_type="VerticalArrangement" instance_name="RecordPanel" property_name="Visible" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">RecordPanel</field>
+                <field name="PROP">Visible</field>
+                <value name="VALUE">
+                  <block type="logic_compare" id="pcm_51">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="lexical_variable_get" id="pcm_49">
+                        <field name="VAR">view</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="pcm_50">
+                        <field name="TEXT">record</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="pcm_56">
+                    <mutation component_type="VerticalArrangement" instance_name="HistoryPanel" property_name="Visible" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">HistoryPanel</field>
+                    <field name="PROP">Visible</field>
+                    <value name="VALUE">
+                      <block type="logic_compare" id="pcm_55">
+                        <field name="OP">EQ</field>
+                        <value name="A">
+                          <block type="lexical_variable_get" id="pcm_53">
+                            <field name="VAR">view</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="text" id="pcm_54">
+                            <field name="TEXT">history</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_83" x="1840" y="4940">
+    <mutation />
+    <field name="NAME">ClearForm</field>
+    <statement name="STACK">
+      <block type="procedures_callnoreturn" id="pcm_58">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="lexical_variable_set" id="pcm_62">
+            <field name="VAR">global date</field>
+            <value name="VALUE">
+              <block type="component_method" id="pcm_61">
+                <mutation component_type="Clock" instance_name="Clock1" method_name="FormatDateTime" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Clock1</field>
+                <value name="ARG0">
+                  <block type="component_method" id="pcm_59">
+                    <mutation component_type="Clock" instance_name="Clock1" method_name="Now" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">Clock1</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text" id="pcm_60">
+                    <field name="TEXT">yyyy-MM-dd</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="pcm_64">
+                <mutation component_type="Label" instance_name="DateLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">DateLabel</field>
+                <field name="PROP">Text</field>
+                <value name="VALUE">
+                  <block type="lexical_variable_get" id="pcm_63">
+                    <field name="VAR">global date</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="pcm_66">
+                    <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">MileageInput</field>
+                    <field name="PROP">Text</field>
+                    <value name="VALUE">
+                      <block type="text" id="pcm_65">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="pcm_68">
+                        <mutation component_type="TextBox" instance_name="DescriptionInput" property_name="Text" set_or_get="set" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">DescriptionInput</field>
+                        <field name="PROP">Text</field>
+                        <value name="VALUE">
+                          <block type="text" id="pcm_67">
+                            <field name="TEXT" />
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="pcm_70">
+                            <mutation component_type="TextBox" instance_name="CostInput" property_name="Text" set_or_get="set" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">CostInput</field>
+                            <field name="PROP">Text</field>
+                            <value name="VALUE">
+                              <block type="text" id="pcm_69">
+                                <field name="TEXT" />
+                              </block>
+                            </value>
+                            <next>
+                              <block type="component_set_get" id="pcm_72">
+                                <mutation component_type="TextBox" instance_name="NotesInput" property_name="Text" set_or_get="set" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">NotesInput</field>
+                                <field name="PROP">Text</field>
+                                <value name="VALUE">
+                                  <block type="text" id="pcm_71">
+                                    <field name="TEXT" />
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="lexical_variable_set" id="pcm_74">
+                                    <field name="VAR">global location</field>
+                                    <value name="VALUE">
+                                      <block type="text" id="pcm_73">
+                                        <field name="TEXT" />
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="lexical_variable_set" id="pcm_76">
+                                        <field name="VAR">global photo</field>
+                                        <value name="VALUE">
+                                          <block type="text" id="pcm_75">
+                                            <field name="TEXT" />
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="lexical_variable_set" id="pcm_78">
+                                            <field name="VAR">global photoFilename</field>
+                                            <value name="VALUE">
+                                              <block type="text" id="pcm_77">
+                                                <field name="TEXT" />
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="component_set_get" id="pcm_80">
+                                                <mutation component_type="Image" instance_name="RecordImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                                                <field name="COMPONENT_SELECTOR">RecordImage</field>
+                                                <field name="PROP">Picture</field>
+                                                <value name="VALUE">
+                                                  <block type="text" id="pcm_79">
+                                                    <field name="TEXT">car.png</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="component_set_get" id="pcm_82">
+                                                    <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                                    <field name="COMPONENT_SELECTOR">LocationLabel</field>
+                                                    <field name="PROP">Text</field>
+                                                    <value name="VALUE">
+                                                      <block type="text" id="pcm_81">
+                                                        <field name="TEXT">No location attached.</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_137" x="1840" y="5640">
+    <mutation />
+    <field name="NAME">DrawChart</field>
+    <statement name="STACK">
+      <block type="component_method" id="pcm_84">
+        <mutation component_type="Canvas" instance_name="SpendingCanvas" method_name="Clear" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+        <next>
+          <block type="lexical_variable_set" id="pcm_86">
+            <field name="VAR">global chartScale</field>
+            <value name="VALUE">
+              <block type="math_number" id="pcm_85">
+                <field name="NUM">1</field>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="pcm_92">
+                <mutation elseif="0" else="0" />
+                <value name="IF0">
+                  <block type="math_compare" id="pcm_89">
+                    <field name="OP">GT</field>
+                    <value name="A">
+                      <block type="lexical_variable_get" id="pcm_87">
+                        <field name="VAR">global maintenanceTotal</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="lexical_variable_get" id="pcm_88">
+                        <field name="VAR">global chartScale</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="lexical_variable_set" id="pcm_91">
+                    <field name="VAR">global chartScale</field>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="pcm_90">
+                        <field name="VAR">global maintenanceTotal</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="controls_if" id="pcm_98">
+                    <mutation elseif="0" else="0" />
+                    <value name="IF0">
+                      <block type="math_compare" id="pcm_95">
+                        <field name="OP">GT</field>
+                        <value name="A">
+                          <block type="lexical_variable_get" id="pcm_93">
+                            <field name="VAR">global partsTotal</field>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="lexical_variable_get" id="pcm_94">
+                            <field name="VAR">global chartScale</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="lexical_variable_set" id="pcm_97">
+                        <field name="VAR">global chartScale</field>
+                        <value name="VALUE">
+                          <block type="lexical_variable_get" id="pcm_96">
+                            <field name="VAR">global partsTotal</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="component_set_get" id="pcm_100">
+                        <mutation component_type="Canvas" instance_name="SpendingCanvas" property_name="PaintColor" set_or_get="set" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                        <field name="PROP">PaintColor</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="pcm_99">
+                            <field name="NUM">-14648720</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_method" id="pcm_104">
+                            <mutation component_type="Canvas" instance_name="SpendingCanvas" method_name="DrawText" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                            <value name="ARG0">
+                              <block type="text" id="pcm_101">
+                                <field name="TEXT">Maintenance</field>
+                              </block>
+                            </value>
+                            <value name="ARG1">
+                              <block type="math_number" id="pcm_102">
+                                <field name="NUM">12</field>
+                              </block>
+                            </value>
+                            <value name="ARG2">
+                              <block type="math_number" id="pcm_103">
+                                <field name="NUM">24</field>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="component_method" id="pcm_117">
+                                <mutation component_type="Canvas" instance_name="SpendingCanvas" method_name="DrawLine" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                <value name="ARG0">
+                                  <block type="math_number" id="pcm_105">
+                                    <field name="NUM">12</field>
+                                  </block>
+                                </value>
+                                <value name="ARG1">
+                                  <block type="math_number" id="pcm_106">
+                                    <field name="NUM">50</field>
+                                  </block>
+                                </value>
+                                <value name="ARG2">
+                                  <block type="math_add" id="pcm_115">
+                                    <mutation items="2" />
+                                    <value name="NUM0">
+                                      <block type="math_number" id="pcm_107">
+                                        <field name="NUM">12</field>
+                                      </block>
+                                    </value>
+                                    <value name="NUM1">
+                                      <block type="math_multiply" id="pcm_114">
+                                        <mutation items="2" />
+                                        <value name="NUM0">
+                                          <block type="math_division" id="pcm_110">
+                                            <value name="A">
+                                              <block type="lexical_variable_get" id="pcm_108">
+                                                <field name="VAR">global maintenanceTotal</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="lexical_variable_get" id="pcm_109">
+                                                <field name="VAR">global chartScale</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                        <value name="NUM1">
+                                          <block type="math_subtract" id="pcm_113">
+                                            <value name="A">
+                                              <block type="component_set_get" id="pcm_111">
+                                                <mutation component_type="Canvas" instance_name="SpendingCanvas" property_name="Width" set_or_get="get" is_generic="false" />
+                                                <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                                <field name="PROP">Width</field>
+                                              </block>
+                                            </value>
+                                            <value name="B">
+                                              <block type="math_number" id="pcm_112">
+                                                <field name="NUM">32</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </value>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ARG3">
+                                  <block type="math_number" id="pcm_116">
+                                    <field name="NUM">50</field>
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="component_set_get" id="pcm_119">
+                                    <mutation component_type="Canvas" instance_name="SpendingCanvas" property_name="PaintColor" set_or_get="set" is_generic="false" />
+                                    <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                    <field name="PROP">PaintColor</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="pcm_118">
+                                        <field name="NUM">-4683776</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="component_method" id="pcm_123">
+                                        <mutation component_type="Canvas" instance_name="SpendingCanvas" method_name="DrawText" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                        <value name="ARG0">
+                                          <block type="text" id="pcm_120">
+                                            <field name="TEXT">Parts</field>
+                                          </block>
+                                        </value>
+                                        <value name="ARG1">
+                                          <block type="math_number" id="pcm_121">
+                                            <field name="NUM">12</field>
+                                          </block>
+                                        </value>
+                                        <value name="ARG2">
+                                          <block type="math_number" id="pcm_122">
+                                            <field name="NUM">100</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="component_method" id="pcm_136">
+                                            <mutation component_type="Canvas" instance_name="SpendingCanvas" method_name="DrawLine" is_generic="false" />
+                                            <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                            <value name="ARG0">
+                                              <block type="math_number" id="pcm_124">
+                                                <field name="NUM">12</field>
+                                              </block>
+                                            </value>
+                                            <value name="ARG1">
+                                              <block type="math_number" id="pcm_125">
+                                                <field name="NUM">126</field>
+                                              </block>
+                                            </value>
+                                            <value name="ARG2">
+                                              <block type="math_add" id="pcm_134">
+                                                <mutation items="2" />
+                                                <value name="NUM0">
+                                                  <block type="math_number" id="pcm_126">
+                                                    <field name="NUM">12</field>
+                                                  </block>
+                                                </value>
+                                                <value name="NUM1">
+                                                  <block type="math_multiply" id="pcm_133">
+                                                    <mutation items="2" />
+                                                    <value name="NUM0">
+                                                      <block type="math_division" id="pcm_129">
+                                                        <value name="A">
+                                                          <block type="lexical_variable_get" id="pcm_127">
+                                                            <field name="VAR">global partsTotal</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <block type="lexical_variable_get" id="pcm_128">
+                                                            <field name="VAR">global chartScale</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <value name="NUM1">
+                                                      <block type="math_subtract" id="pcm_132">
+                                                        <value name="A">
+                                                          <block type="component_set_get" id="pcm_130">
+                                                            <mutation component_type="Canvas" instance_name="SpendingCanvas" property_name="Width" set_or_get="get" is_generic="false" />
+                                                            <field name="COMPONENT_SELECTOR">SpendingCanvas</field>
+                                                            <field name="PROP">Width</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <block type="math_number" id="pcm_131">
+                                                            <field name="NUM">32</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </value>
+                                              </block>
+                                            </value>
+                                            <value name="ARG3">
+                                              <block type="math_number" id="pcm_135">
+                                                <field name="NUM">126</field>
+                                              </block>
+                                            </value>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_238" x="1840" y="6340">
+    <mutation />
+    <field name="NAME">Refresh</field>
+    <statement name="STACK">
+      <block type="component_set_get" id="pcm_139">
+        <mutation component_type="ListPicker" instance_name="VehiclePicker" property_name="Elements" set_or_get="set" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">VehiclePicker</field>
+        <field name="PROP">Elements</field>
+        <value name="VALUE">
+          <block type="lexical_variable_get" id="pcm_138">
+            <field name="VAR">global vehicles</field>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="pcm_141">
+            <mutation component_type="ListPicker" instance_name="VehiclePicker" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">VehiclePicker</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="lexical_variable_get" id="pcm_140">
+                <field name="VAR">global selected</field>
+              </block>
+            </value>
+            <next>
+              <block type="controls_if" id="pcm_147">
+                <mutation elseif="0" else="0" />
+                <value name="IF0">
+                  <block type="logic_compare" id="pcm_144">
+                    <field name="OP">EQ</field>
+                    <value name="A">
+                      <block type="lexical_variable_get" id="pcm_142">
+                        <field name="VAR">global selected</field>
+                      </block>
+                    </value>
+                    <value name="B">
+                      <block type="text" id="pcm_143">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="component_set_get" id="pcm_146">
+                    <mutation component_type="ListPicker" instance_name="VehiclePicker" property_name="Text" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">VehiclePicker</field>
+                    <field name="PROP">Text</field>
+                    <value name="VALUE">
+                      <block type="text" id="pcm_145">
+                        <field name="TEXT">Choose a vehicle</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <next>
+                  <block type="component_set_get" id="pcm_151">
+                    <mutation component_type="Label" instance_name="RecordVehicleLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">RecordVehicleLabel</field>
+                    <field name="PROP">Text</field>
+                    <value name="VALUE">
+                      <block type="text_join" id="pcm_150">
+                        <mutation items="2" />
+                        <value name="ADD0">
+                          <block type="text" id="pcm_148">
+                            <field name="TEXT">Vehicle: </field>
+                          </block>
+                        </value>
+                        <value name="ADD1">
+                          <block type="lexical_variable_get" id="pcm_149">
+                            <field name="VAR">global selected</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="pcm_155">
+                        <mutation component_type="Label" instance_name="HistoryVehicleLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">HistoryVehicleLabel</field>
+                        <field name="PROP">Text</field>
+                        <value name="VALUE">
+                          <block type="text_join" id="pcm_154">
+                            <mutation items="2" />
+                            <value name="ADD0">
+                              <block type="text" id="pcm_152">
+                                <field name="TEXT">Vehicle: </field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="lexical_variable_get" id="pcm_153">
+                                <field name="VAR">global selected</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="lexical_variable_set" id="pcm_157">
+                            <field name="VAR">global filtered</field>
+                            <value name="VALUE">
+                              <block type="lists_create_with" id="pcm_156">
+                                <mutation items="0" />
+                              </block>
+                            </value>
+                            <next>
+                              <block type="lexical_variable_set" id="pcm_159">
+                                <field name="VAR">global rows</field>
+                                <value name="VALUE">
+                                  <block type="lists_create_with" id="pcm_158">
+                                    <mutation items="0" />
+                                  </block>
+                                </value>
+                                <next>
+                                  <block type="lexical_variable_set" id="pcm_161">
+                                    <field name="VAR">global recordIndex</field>
+                                    <value name="VALUE">
+                                      <block type="math_number" id="pcm_160">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <next>
+                                      <block type="lexical_variable_set" id="pcm_163">
+                                        <field name="VAR">global maintenanceTotal</field>
+                                        <value name="VALUE">
+                                          <block type="math_number" id="pcm_162">
+                                            <field name="NUM">0</field>
+                                          </block>
+                                        </value>
+                                        <next>
+                                          <block type="lexical_variable_set" id="pcm_165">
+                                            <field name="VAR">global partsTotal</field>
+                                            <value name="VALUE">
+                                              <block type="math_number" id="pcm_164">
+                                                <field name="NUM">0</field>
+                                              </block>
+                                            </value>
+                                            <next>
+                                              <block type="controls_forEach" id="pcm_214">
+                                                <field name="VAR">entry</field>
+                                                <value name="LIST">
+                                                  <block type="lexical_variable_get" id="pcm_166">
+                                                    <field name="VAR">global records</field>
+                                                  </block>
+                                                </value>
+                                                <statement name="DO">
+                                                  <block type="controls_if" id="pcm_213">
+                                                    <mutation elseif="0" else="0" />
+                                                    <value name="IF0">
+                                                      <block type="logic_compare" id="pcm_171">
+                                                        <field name="OP">EQ</field>
+                                                        <value name="A">
+                                                          <block type="lists_select_item" id="pcm_169">
+                                                            <value name="LIST">
+                                                              <block type="lexical_variable_get" id="pcm_167">
+                                                                <field name="VAR">entry</field>
+                                                              </block>
+                                                            </value>
+                                                            <value name="NUM">
+                                                              <block type="math_number" id="pcm_168">
+                                                                <field name="NUM">2</field>
+                                                              </block>
+                                                            </value>
+                                                          </block>
+                                                        </value>
+                                                        <value name="B">
+                                                          <block type="lexical_variable_get" id="pcm_170">
+                                                            <field name="VAR">global selected</field>
+                                                          </block>
+                                                        </value>
+                                                      </block>
+                                                    </value>
+                                                    <statement name="DO0">
+                                                      <block type="lists_add_items" id="pcm_174">
+                                                        <mutation items="1" />
+                                                        <value name="LIST">
+                                                          <block type="lexical_variable_get" id="pcm_172">
+                                                            <field name="VAR">global filtered</field>
+                                                          </block>
+                                                        </value>
+                                                        <value name="ITEM0">
+                                                          <block type="lexical_variable_get" id="pcm_173">
+                                                            <field name="VAR">entry</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="lists_add_items" id="pcm_194">
+                                                            <mutation items="1" />
+                                                            <value name="LIST">
+                                                              <block type="lexical_variable_get" id="pcm_175">
+                                                                <field name="VAR">global rows</field>
+                                                              </block>
+                                                            </value>
+                                                            <value name="ITEM0">
+                                                              <block type="text_join" id="pcm_193">
+                                                                <mutation items="7" />
+                                                                <value name="ADD0">
+                                                                  <block type="lists_select_item" id="pcm_178">
+                                                                    <value name="LIST">
+                                                                      <block type="lexical_variable_get" id="pcm_176">
+                                                                        <field name="VAR">entry</field>
+                                                                      </block>
+                                                                    </value>
+                                                                    <value name="NUM">
+                                                                      <block type="math_number" id="pcm_177">
+                                                                        <field name="NUM">4</field>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD1">
+                                                                  <block type="text" id="pcm_179">
+                                                                    <field name="TEXT">  </field>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD2">
+                                                                  <block type="lists_select_item" id="pcm_182">
+                                                                    <value name="LIST">
+                                                                      <block type="lexical_variable_get" id="pcm_180">
+                                                                        <field name="VAR">entry</field>
+                                                                      </block>
+                                                                    </value>
+                                                                    <value name="NUM">
+                                                                      <block type="math_number" id="pcm_181">
+                                                                        <field name="NUM">3</field>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD3">
+                                                                  <block type="text" id="pcm_183">
+                                                                    <field name="TEXT">  $</field>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD4">
+                                                                  <block type="math_format_as_decimal" id="pcm_188">
+                                                                    <value name="NUM">
+                                                                      <block type="lists_select_item" id="pcm_186">
+                                                                        <value name="LIST">
+                                                                          <block type="lexical_variable_get" id="pcm_184">
+                                                                            <field name="VAR">entry</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="NUM">
+                                                                          <block type="math_number" id="pcm_185">
+                                                                            <field name="NUM">7</field>
+                                                                          </block>
+                                                                        </value>
+                                                                      </block>
+                                                                    </value>
+                                                                    <value name="PLACES">
+                                                                      <block type="math_number" id="pcm_187">
+                                                                        <field name="NUM">2</field>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD5">
+                                                                  <block type="text" id="pcm_189">
+                                                                    <field name="TEXT">
+</field>
+                                                                  </block>
+                                                                </value>
+                                                                <value name="ADD6">
+                                                                  <block type="lists_select_item" id="pcm_192">
+                                                                    <value name="LIST">
+                                                                      <block type="lexical_variable_get" id="pcm_190">
+                                                                        <field name="VAR">entry</field>
+                                                                      </block>
+                                                                    </value>
+                                                                    <value name="NUM">
+                                                                      <block type="math_number" id="pcm_191">
+                                                                        <field name="NUM">6</field>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </value>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              <block type="controls_if" id="pcm_212">
+                                                                <mutation elseif="0" else="1" />
+                                                                <value name="IF0">
+                                                                  <block type="logic_compare" id="pcm_199">
+                                                                    <field name="OP">EQ</field>
+                                                                    <value name="A">
+                                                                      <block type="lists_select_item" id="pcm_197">
+                                                                        <value name="LIST">
+                                                                          <block type="lexical_variable_get" id="pcm_195">
+                                                                            <field name="VAR">entry</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="NUM">
+                                                                          <block type="math_number" id="pcm_196">
+                                                                            <field name="NUM">3</field>
+                                                                          </block>
+                                                                        </value>
+                                                                      </block>
+                                                                    </value>
+                                                                    <value name="B">
+                                                                      <block type="text" id="pcm_198">
+                                                                        <field name="TEXT">Maintenance</field>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </value>
+                                                                <statement name="DO0">
+                                                                  <block type="lexical_variable_set" id="pcm_205">
+                                                                    <field name="VAR">global maintenanceTotal</field>
+                                                                    <value name="VALUE">
+                                                                      <block type="math_add" id="pcm_204">
+                                                                        <mutation items="2" />
+                                                                        <value name="NUM0">
+                                                                          <block type="lexical_variable_get" id="pcm_200">
+                                                                            <field name="VAR">global maintenanceTotal</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="NUM1">
+                                                                          <block type="lists_select_item" id="pcm_203">
+                                                                            <value name="LIST">
+                                                                              <block type="lexical_variable_get" id="pcm_201">
+                                                                                <field name="VAR">entry</field>
+                                                                              </block>
+                                                                            </value>
+                                                                            <value name="NUM">
+                                                                              <block type="math_number" id="pcm_202">
+                                                                                <field name="NUM">7</field>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </value>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </statement>
+                                                                <statement name="ELSE">
+                                                                  <block type="lexical_variable_set" id="pcm_211">
+                                                                    <field name="VAR">global partsTotal</field>
+                                                                    <value name="VALUE">
+                                                                      <block type="math_add" id="pcm_210">
+                                                                        <mutation items="2" />
+                                                                        <value name="NUM0">
+                                                                          <block type="lexical_variable_get" id="pcm_206">
+                                                                            <field name="VAR">global partsTotal</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="NUM1">
+                                                                          <block type="lists_select_item" id="pcm_209">
+                                                                            <value name="LIST">
+                                                                              <block type="lexical_variable_get" id="pcm_207">
+                                                                                <field name="VAR">entry</field>
+                                                                              </block>
+                                                                            </value>
+                                                                            <value name="NUM">
+                                                                              <block type="math_number" id="pcm_208">
+                                                                                <field name="NUM">7</field>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </value>
+                                                                      </block>
+                                                                    </value>
+                                                                  </block>
+                                                                </statement>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </statement>
+                                                  </block>
+                                                </statement>
+                                                <next>
+                                                  <block type="component_set_get" id="pcm_216">
+                                                    <mutation component_type="ListView" instance_name="RecordsList" property_name="Elements" set_or_get="set" is_generic="false" />
+                                                    <field name="COMPONENT_SELECTOR">RecordsList</field>
+                                                    <field name="PROP">Elements</field>
+                                                    <value name="VALUE">
+                                                      <block type="lexical_variable_get" id="pcm_215">
+                                                        <field name="VAR">global rows</field>
+                                                      </block>
+                                                    </value>
+                                                    <next>
+                                                      <block type="component_set_get" id="pcm_218">
+                                                        <mutation component_type="Label" instance_name="DetailLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                                        <field name="COMPONENT_SELECTOR">DetailLabel</field>
+                                                        <field name="PROP">Text</field>
+                                                        <value name="VALUE">
+                                                          <block type="text" id="pcm_217">
+                                                            <field name="TEXT">Tap a record to read its details.</field>
+                                                          </block>
+                                                        </value>
+                                                        <next>
+                                                          <block type="component_set_get" id="pcm_220">
+                                                            <mutation component_type="Image" instance_name="DetailImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                                                            <field name="COMPONENT_SELECTOR">DetailImage</field>
+                                                            <field name="PROP">Picture</field>
+                                                            <value name="VALUE">
+                                                              <block type="text" id="pcm_219">
+                                                                <field name="TEXT">car.png</field>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              <block type="component_set_get" id="pcm_222">
+                                                                <mutation component_type="Button" instance_name="DeleteRecordButton" property_name="Enabled" set_or_get="set" is_generic="false" />
+                                                                <field name="COMPONENT_SELECTOR">DeleteRecordButton</field>
+                                                                <field name="PROP">Enabled</field>
+                                                                <value name="VALUE">
+                                                                  <block type="logic_boolean" id="pcm_221">
+                                                                    <field name="BOOL">FALSE</field>
+                                                                  </block>
+                                                                </value>
+                                                                <next>
+                                                                  <block type="component_set_get" id="pcm_236">
+                                                                    <mutation component_type="Label" instance_name="SummaryLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                                                    <field name="COMPONENT_SELECTOR">SummaryLabel</field>
+                                                                    <field name="PROP">Text</field>
+                                                                    <value name="VALUE">
+                                                                      <block type="text_join" id="pcm_235">
+                                                                        <mutation items="7" />
+                                                                        <value name="ADD0">
+                                                                          <block type="lexical_variable_get" id="pcm_223">
+                                                                            <field name="VAR">global selected</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD1">
+                                                                          <block type="text" id="pcm_224">
+                                                                            <field name="TEXT">
+Records: </field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD2">
+                                                                          <block type="lists_length" id="pcm_226">
+                                                                            <value name="LIST">
+                                                                              <block type="lexical_variable_get" id="pcm_225">
+                                                                                <field name="VAR">global filtered</field>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD3">
+                                                                          <block type="text" id="pcm_227">
+                                                                            <field name="TEXT">
+Maintenance: $</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD4">
+                                                                          <block type="math_format_as_decimal" id="pcm_230">
+                                                                            <value name="NUM">
+                                                                              <block type="lexical_variable_get" id="pcm_228">
+                                                                                <field name="VAR">global maintenanceTotal</field>
+                                                                              </block>
+                                                                            </value>
+                                                                            <value name="PLACES">
+                                                                              <block type="math_number" id="pcm_229">
+                                                                                <field name="NUM">2</field>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD5">
+                                                                          <block type="text" id="pcm_231">
+                                                                            <field name="TEXT">    Parts: $</field>
+                                                                          </block>
+                                                                        </value>
+                                                                        <value name="ADD6">
+                                                                          <block type="math_format_as_decimal" id="pcm_234">
+                                                                            <value name="NUM">
+                                                                              <block type="lexical_variable_get" id="pcm_232">
+                                                                                <field name="VAR">global partsTotal</field>
+                                                                              </block>
+                                                                            </value>
+                                                                            <value name="PLACES">
+                                                                              <block type="math_number" id="pcm_233">
+                                                                                <field name="NUM">2</field>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </value>
+                                                                      </block>
+                                                                    </value>
+                                                                    <next>
+                                                                      <block type="procedures_callnoreturn" id="pcm_237">
+                                                                        <mutation name="DrawChart" />
+                                                                        <field name="PROCNAME">DrawChart</field>
+                                                                      </block>
+                                                                    </next>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_255" x="3640" y="40">
+    <mutation component_type="Form" instance_name="Screen1" event_name="Initialize" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Screen1</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_242">
+        <field name="VAR">global vehicles</field>
+        <value name="VALUE">
+          <block type="component_method" id="pcm_241">
+            <mutation component_type="TinyDB" instance_name="Storage" method_name="GetValue" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Storage</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_239">
+                <field name="TEXT">vehicles</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="lists_create_with" id="pcm_240">
+                <mutation items="0" />
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="lexical_variable_set" id="pcm_246">
+            <field name="VAR">global records</field>
+            <value name="VALUE">
+              <block type="component_method" id="pcm_245">
+                <mutation component_type="TinyDB" instance_name="Storage" method_name="GetValue" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Storage</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_243">
+                    <field name="TEXT">records</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="lists_create_with" id="pcm_244">
+                    <mutation items="0" />
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="lexical_variable_set" id="pcm_250">
+                <field name="VAR">global selected</field>
+                <value name="VALUE">
+                  <block type="component_method" id="pcm_249">
+                    <mutation component_type="TinyDB" instance_name="Storage" method_name="GetValue" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">Storage</field>
+                    <value name="ARG0">
+                      <block type="text" id="pcm_247">
+                        <field name="TEXT">selected</field>
+                      </block>
+                    </value>
+                    <value name="ARG1">
+                      <block type="text" id="pcm_248">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="procedures_callnoreturn" id="pcm_251">
+                    <mutation name="ClearForm" />
+                    <field name="PROCNAME">ClearForm</field>
+                    <next>
+                      <block type="procedures_callnoreturn" id="pcm_252">
+                        <mutation name="Refresh" />
+                        <field name="PROCNAME">Refresh</field>
+                        <next>
+                          <block type="procedures_callnoreturn" id="pcm_254">
+                            <mutation name="SwitchView">
+                              <arg name="arg0" />
+                            </mutation>
+                            <field name="PROCNAME">SwitchView</field>
+                            <value name="ARG0">
+                              <block type="text" id="pcm_253">
+                                <field name="TEXT">garage</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_259" x="3640" y="740">
+    <mutation component_type="Button" instance_name="GarageButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">GarageButton</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_256">
+        <mutation name="Refresh" />
+        <field name="PROCNAME">Refresh</field>
+        <next>
+          <block type="procedures_callnoreturn" id="pcm_258">
+            <mutation name="SwitchView">
+              <arg name="arg0" />
+            </mutation>
+            <field name="PROCNAME">SwitchView</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_257">
+                <field name="TEXT">garage</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_263" x="3640" y="1440">
+    <mutation component_type="Button" instance_name="HistoryButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">HistoryButton</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_260">
+        <mutation name="Refresh" />
+        <field name="PROCNAME">Refresh</field>
+        <next>
+          <block type="procedures_callnoreturn" id="pcm_262">
+            <mutation name="SwitchView">
+              <arg name="arg0" />
+            </mutation>
+            <field name="PROCNAME">SwitchView</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_261">
+                <field name="TEXT">history</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_273" x="3640" y="2140">
+    <mutation component_type="Button" instance_name="NewButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">NewButton</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_272">
+        <mutation elseif="0" else="1" />
+        <value name="IF0">
+          <block type="logic_compare" id="pcm_266">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="lexical_variable_get" id="pcm_264">
+                <field name="VAR">global selected</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="pcm_265">
+                <field name="TEXT" />
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="pcm_268">
+            <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Notice</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_267">
+                <field name="TEXT">Add and choose a vehicle in Garage first.</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="procedures_callnoreturn" id="pcm_269">
+            <mutation name="ClearForm" />
+            <field name="PROCNAME">ClearForm</field>
+            <next>
+              <block type="procedures_callnoreturn" id="pcm_271">
+                <mutation name="SwitchView">
+                  <arg name="arg0" />
+                </mutation>
+                <field name="PROCNAME">SwitchView</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_270">
+                    <field name="TEXT">record</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_301" x="3640" y="2840">
+    <mutation component_type="Button" instance_name="AddVehicleButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">AddVehicleButton</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_300">
+        <mutation elseif="0" else="1" />
+        <value name="IF0">
+          <block type="logic_compare" id="pcm_277">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="text_trim" id="pcm_275">
+                <value name="TEXT">
+                  <block type="component_set_get" id="pcm_274">
+                    <mutation component_type="TextBox" instance_name="VehicleInput" property_name="Text" set_or_get="get" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">VehicleInput</field>
+                    <field name="PROP">Text</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="pcm_276">
+                <field name="TEXT" />
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="pcm_279">
+            <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Notice</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_278">
+                <field name="TEXT">Enter a vehicle name, including its year, make, and model.</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="controls_if" id="pcm_299">
+            <mutation elseif="0" else="1" />
+            <value name="IF0">
+              <block type="lists_is_in" id="pcm_283">
+                <value name="ITEM">
+                  <block type="text_trim" id="pcm_281">
+                    <value name="TEXT">
+                      <block type="component_set_get" id="pcm_280">
+                        <mutation component_type="TextBox" instance_name="VehicleInput" property_name="Text" set_or_get="get" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">VehicleInput</field>
+                        <field name="PROP">Text</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_282">
+                    <field name="VAR">global vehicles</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_method" id="pcm_285">
+                <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Notice</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_284">
+                    <field name="TEXT">That vehicle already exists. Choose it from the list.</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="lists_add_items" id="pcm_289">
+                <mutation items="1" />
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_286">
+                    <field name="VAR">global vehicles</field>
+                  </block>
+                </value>
+                <value name="ITEM0">
+                  <block type="text_trim" id="pcm_288">
+                    <value name="TEXT">
+                      <block type="component_set_get" id="pcm_287">
+                        <mutation component_type="TextBox" instance_name="VehicleInput" property_name="Text" set_or_get="get" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">VehicleInput</field>
+                        <field name="PROP">Text</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="lexical_variable_set" id="pcm_292">
+                    <field name="VAR">global selected</field>
+                    <value name="VALUE">
+                      <block type="text_trim" id="pcm_291">
+                        <value name="TEXT">
+                          <block type="component_set_get" id="pcm_290">
+                            <mutation component_type="TextBox" instance_name="VehicleInput" property_name="Text" set_or_get="get" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">VehicleInput</field>
+                            <field name="PROP">Text</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="pcm_294">
+                        <mutation component_type="TextBox" instance_name="VehicleInput" property_name="Text" set_or_get="set" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">VehicleInput</field>
+                        <field name="PROP">Text</field>
+                        <value name="VALUE">
+                          <block type="text" id="pcm_293">
+                            <field name="TEXT" />
+                          </block>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="pcm_295">
+                            <mutation name="Persist" />
+                            <field name="PROCNAME">Persist</field>
+                            <next>
+                              <block type="procedures_callnoreturn" id="pcm_296">
+                                <mutation name="Refresh" />
+                                <field name="PROCNAME">Refresh</field>
+                                <next>
+                                  <block type="component_set_get" id="pcm_298">
+                                    <mutation component_type="Label" instance_name="StatusLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                    <field name="COMPONENT_SELECTOR">StatusLabel</field>
+                                    <field name="PROP">Text</field>
+                                    <value name="VALUE">
+                                      <block type="text" id="pcm_297">
+                                        <field name="TEXT">Vehicle added. Select Add record to begin.</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_306" x="3640" y="3540">
+    <mutation component_type="ListPicker" instance_name="VehiclePicker" event_name="AfterPicking" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">VehiclePicker</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_303">
+        <field name="VAR">global selected</field>
+        <value name="VALUE">
+          <block type="component_set_get" id="pcm_302">
+            <mutation component_type="ListPicker" instance_name="VehiclePicker" property_name="Selection" set_or_get="get" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">VehiclePicker</field>
+            <field name="PROP">Selection</field>
+          </block>
+        </value>
+        <next>
+          <block type="procedures_callnoreturn" id="pcm_304">
+            <mutation name="Persist" />
+            <field name="PROCNAME">Persist</field>
+            <next>
+              <block type="procedures_callnoreturn" id="pcm_305">
+                <mutation name="Refresh" />
+                <field name="PROCNAME">Refresh</field>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_313" x="3640" y="4240">
+    <mutation component_type="DatePicker" instance_name="ServiceDate" event_name="AfterDateSet" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">ServiceDate</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_310">
+        <field name="VAR">global date</field>
+        <value name="VALUE">
+          <block type="component_method" id="pcm_309">
+            <mutation component_type="Clock" instance_name="Clock1" method_name="FormatDateTime" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Clock1</field>
+            <value name="ARG0">
+              <block type="component_set_get" id="pcm_307">
+                <mutation component_type="DatePicker" instance_name="ServiceDate" property_name="Instant" set_or_get="get" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">ServiceDate</field>
+                <field name="PROP">Instant</field>
+              </block>
+            </value>
+            <value name="ARG1">
+              <block type="text" id="pcm_308">
+                <field name="TEXT">yyyy-MM-dd</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="pcm_312">
+            <mutation component_type="Label" instance_name="DateLabel" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">DateLabel</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="lexical_variable_get" id="pcm_311">
+                <field name="VAR">global date</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_385" x="3640" y="4940">
+    <mutation component_type="Button" instance_name="SaveRecordButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">SaveRecordButton</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_384">
+        <mutation elseif="0" else="1" />
+        <value name="IF0">
+          <block type="logic_compare" id="pcm_345">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="lexical_variable_get" id="pcm_343">
+                <field name="VAR">global selected</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="pcm_344">
+                <field name="TEXT" />
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="component_method" id="pcm_347">
+            <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Notice</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_346">
+                <field name="TEXT">Select a vehicle first.</field>
+              </block>
+            </value>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="controls_if" id="pcm_383">
+            <mutation elseif="0" else="1" />
+            <value name="IF0">
+              <block type="logic_compare" id="pcm_351">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="text_trim" id="pcm_349">
+                    <value name="TEXT">
+                      <block type="component_set_get" id="pcm_348">
+                        <mutation component_type="TextBox" instance_name="DescriptionInput" property_name="Text" set_or_get="get" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">DescriptionInput</field>
+                        <field name="PROP">Text</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="text" id="pcm_350">
+                    <field name="TEXT" />
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_method" id="pcm_353">
+                <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Notice</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_352">
+                    <field name="TEXT">Enter a description or part name.</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="controls_if" id="pcm_382">
+                <mutation elseif="0" else="1" />
+                <value name="IF0">
+                  <block type="logic_negate" id="pcm_359">
+                    <value name="BOOL">
+                      <block type="logic_operation" id="pcm_358">
+                        <mutation items="2" />
+                        <field name="OP">AND</field>
+                        <value name="A">
+                          <block type="math_is_a_number" id="pcm_355">
+                            <field name="OP">BASE10</field>
+                            <value name="NUM">
+                              <block type="component_set_get" id="pcm_354">
+                                <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">MileageInput</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_is_a_number" id="pcm_357">
+                            <field name="OP">BASE10</field>
+                            <value name="NUM">
+                              <block type="component_set_get" id="pcm_356">
+                                <mutation component_type="TextBox" instance_name="CostInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">CostInput</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <statement name="DO0">
+                  <block type="component_method" id="pcm_361">
+                    <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">Notice</field>
+                    <value name="ARG0">
+                      <block type="text" id="pcm_360">
+                        <field name="TEXT">Mileage and cost must be decimal numbers. Use 0 for a free item.</field>
+                      </block>
+                    </value>
+                  </block>
+                </statement>
+                <statement name="ELSE">
+                  <block type="controls_if" id="pcm_381">
+                    <mutation elseif="0" else="1" />
+                    <value name="IF0">
+                      <block type="logic_operation" id="pcm_368">
+                        <mutation items="2" />
+                        <field name="OP">OR</field>
+                        <value name="A">
+                          <block type="math_compare" id="pcm_364">
+                            <field name="OP">LT</field>
+                            <value name="A">
+                              <block type="component_set_get" id="pcm_362">
+                                <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">MileageInput</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="pcm_363">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="B">
+                          <block type="math_compare" id="pcm_367">
+                            <field name="OP">LT</field>
+                            <value name="A">
+                              <block type="component_set_get" id="pcm_365">
+                                <mutation component_type="TextBox" instance_name="CostInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                <field name="COMPONENT_SELECTOR">CostInput</field>
+                                <field name="PROP">Text</field>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="math_number" id="pcm_366">
+                                <field name="NUM">0</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="component_method" id="pcm_370">
+                        <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">Notice</field>
+                        <value name="ARG0">
+                          <block type="text" id="pcm_369">
+                            <field name="TEXT">Mileage and cost cannot be negative.</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                    <statement name="ELSE">
+                      <block type="controls_if" id="pcm_380">
+                        <mutation elseif="0" else="1" />
+                        <value name="IF0">
+                          <block type="logic_negate" id="pcm_377">
+                            <value name="BOOL">
+                              <block type="logic_compare" id="pcm_376">
+                                <field name="OP">EQ</field>
+                                <value name="A">
+                                  <block type="math_round" id="pcm_372">
+                                    <value name="NUM">
+                                      <block type="component_set_get" id="pcm_371">
+                                        <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">MileageInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="B">
+                                  <block type="math_add" id="pcm_375">
+                                    <mutation items="2" />
+                                    <value name="NUM0">
+                                      <block type="math_number" id="pcm_373">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <value name="NUM1">
+                                      <block type="component_set_get" id="pcm_374">
+                                        <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">MileageInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <statement name="DO0">
+                          <block type="component_method" id="pcm_379">
+                            <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">Notice</field>
+                            <value name="ARG0">
+                              <block type="text" id="pcm_378">
+                                <field name="TEXT">Mileage must be a whole number of miles.</field>
+                              </block>
+                            </value>
+                          </block>
+                        </statement>
+                        <statement name="ELSE">
+                          <block type="lists_add_items" id="pcm_332">
+                            <mutation items="1" />
+                            <value name="LIST">
+                              <block type="lexical_variable_get" id="pcm_314">
+                                <field name="VAR">global records</field>
+                              </block>
+                            </value>
+                            <value name="ITEM0">
+                              <block type="lists_create_with" id="pcm_331">
+                                <mutation items="10" />
+                                <value name="ADD0">
+                                  <block type="component_method" id="pcm_315">
+                                    <mutation component_type="Clock" instance_name="Clock1" method_name="SystemTime" is_generic="false" />
+                                    <field name="COMPONENT_SELECTOR">Clock1</field>
+                                  </block>
+                                </value>
+                                <value name="ADD1">
+                                  <block type="lexical_variable_get" id="pcm_316">
+                                    <field name="VAR">global selected</field>
+                                  </block>
+                                </value>
+                                <value name="ADD2">
+                                  <block type="component_set_get" id="pcm_317">
+                                    <mutation component_type="Spinner" instance_name="TypeSpinner" property_name="Selection" set_or_get="get" is_generic="false" />
+                                    <field name="COMPONENT_SELECTOR">TypeSpinner</field>
+                                    <field name="PROP">Selection</field>
+                                  </block>
+                                </value>
+                                <value name="ADD3">
+                                  <block type="lexical_variable_get" id="pcm_318">
+                                    <field name="VAR">global date</field>
+                                  </block>
+                                </value>
+                                <value name="ADD4">
+                                  <block type="math_add" id="pcm_321">
+                                    <mutation items="2" />
+                                    <value name="NUM0">
+                                      <block type="math_number" id="pcm_319">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <value name="NUM1">
+                                      <block type="component_set_get" id="pcm_320">
+                                        <mutation component_type="TextBox" instance_name="MileageInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">MileageInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ADD5">
+                                  <block type="text_trim" id="pcm_323">
+                                    <value name="TEXT">
+                                      <block type="component_set_get" id="pcm_322">
+                                        <mutation component_type="TextBox" instance_name="DescriptionInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">DescriptionInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ADD6">
+                                  <block type="math_add" id="pcm_326">
+                                    <mutation items="2" />
+                                    <value name="NUM0">
+                                      <block type="math_number" id="pcm_324">
+                                        <field name="NUM">0</field>
+                                      </block>
+                                    </value>
+                                    <value name="NUM1">
+                                      <block type="component_set_get" id="pcm_325">
+                                        <mutation component_type="TextBox" instance_name="CostInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">CostInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ADD7">
+                                  <block type="text_trim" id="pcm_328">
+                                    <value name="TEXT">
+                                      <block type="component_set_get" id="pcm_327">
+                                        <mutation component_type="TextBox" instance_name="NotesInput" property_name="Text" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">NotesInput</field>
+                                        <field name="PROP">Text</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </value>
+                                <value name="ADD8">
+                                  <block type="lexical_variable_get" id="pcm_329">
+                                    <field name="VAR">global location</field>
+                                  </block>
+                                </value>
+                                <value name="ADD9">
+                                  <block type="lexical_variable_get" id="pcm_330">
+                                    <field name="VAR">global photo</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="procedures_callnoreturn" id="pcm_333">
+                                <mutation name="Persist" />
+                                <field name="PROCNAME">Persist</field>
+                                <next>
+                                  <block type="controls_if" id="pcm_336">
+                                    <mutation elseif="0" else="0" />
+                                    <value name="IF0">
+                                      <block type="component_set_get" id="pcm_334">
+                                        <mutation component_type="CheckBox" instance_name="SoundSwitch" property_name="Checked" set_or_get="get" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">SoundSwitch</field>
+                                        <field name="PROP">Checked</field>
+                                      </block>
+                                    </value>
+                                    <statement name="DO0">
+                                      <block type="component_method" id="pcm_335">
+                                        <mutation component_type="Sound" instance_name="SaveSound" method_name="Play" is_generic="false" />
+                                        <field name="COMPONENT_SELECTOR">SaveSound</field>
+                                      </block>
+                                    </statement>
+                                    <next>
+                                      <block type="procedures_callnoreturn" id="pcm_337">
+                                        <mutation name="ClearForm" />
+                                        <field name="PROCNAME">ClearForm</field>
+                                        <next>
+                                          <block type="procedures_callnoreturn" id="pcm_338">
+                                            <mutation name="Refresh" />
+                                            <field name="PROCNAME">Refresh</field>
+                                            <next>
+                                              <block type="procedures_callnoreturn" id="pcm_340">
+                                                <mutation name="SwitchView">
+                                                  <arg name="arg0" />
+                                                </mutation>
+                                                <field name="PROCNAME">SwitchView</field>
+                                                <value name="ARG0">
+                                                  <block type="text" id="pcm_339">
+                                                    <field name="TEXT">history</field>
+                                                  </block>
+                                                </value>
+                                                <next>
+                                                  <block type="component_set_get" id="pcm_342">
+                                                    <mutation component_type="Label" instance_name="StatusLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                                    <field name="COMPONENT_SELECTOR">StatusLabel</field>
+                                                    <field name="PROP">Text</field>
+                                                    <value name="VALUE">
+                                                      <block type="text" id="pcm_341">
+                                                        <field name="TEXT">Record saved on this phone.</field>
+                                                      </block>
+                                                    </value>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                      </block>
+                    </statement>
+                  </block>
+                </statement>
+              </block>
+            </statement>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_389" x="3640" y="5640">
+    <mutation component_type="Button" instance_name="CancelRecordButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">CancelRecordButton</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_386">
+        <mutation name="ClearForm" />
+        <field name="PROCNAME">ClearForm</field>
+        <next>
+          <block type="procedures_callnoreturn" id="pcm_388">
+            <mutation name="SwitchView">
+              <arg name="arg0" />
+            </mutation>
+            <field name="PROCNAME">SwitchView</field>
+            <value name="ARG0">
+              <block type="text" id="pcm_387">
+                <field name="TEXT">garage</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_398" x="3640" y="6340">
+    <mutation component_type="Button" instance_name="CaptureLocationButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">CaptureLocationButton</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_391">
+        <field name="VAR">global location</field>
+        <value name="VALUE">
+          <block type="text" id="pcm_390">
+            <field name="TEXT" />
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="pcm_393">
+            <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">LocationLabel</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="pcm_392">
+                <field name="TEXT">Waiting for location (up to 20 seconds)...</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_set_get" id="pcm_395">
+                <mutation component_type="LocationSensor" instance_name="Location1" property_name="Enabled" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Location1</field>
+                <field name="PROP">Enabled</field>
+                <value name="VALUE">
+                  <block type="logic_boolean" id="pcm_394">
+                    <field name="BOOL">TRUE</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="pcm_397">
+                    <mutation component_type="Clock" instance_name="Clock1" property_name="TimerEnabled" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">Clock1</field>
+                    <field name="PROP">TimerEnabled</field>
+                    <value name="VALUE">
+                      <block type="logic_boolean" id="pcm_396">
+                        <field name="BOOL">TRUE</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_409" x="5440" y="40">
+    <mutation component_type="LocationSensor" instance_name="Location1" event_name="LocationChanged" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Location1</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_403">
+        <field name="VAR">global location</field>
+        <value name="VALUE">
+          <block type="text_join" id="pcm_402">
+            <mutation items="3" />
+            <value name="ADD0">
+              <block type="lexical_variable_get" id="pcm_399">
+                <field name="VAR">latitude</field>
+              </block>
+            </value>
+            <value name="ADD1">
+              <block type="text" id="pcm_400">
+                <field name="TEXT">, </field>
+              </block>
+            </value>
+            <value name="ADD2">
+              <block type="lexical_variable_get" id="pcm_401">
+                <field name="VAR">longitude</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="component_set_get" id="pcm_407">
+            <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">LocationLabel</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text_join" id="pcm_406">
+                <mutation items="2" />
+                <value name="ADD0">
+                  <block type="text" id="pcm_404">
+                    <field name="TEXT">Attached coordinates: </field>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="lexical_variable_get" id="pcm_405">
+                    <field name="VAR">global location</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="procedures_callnoreturn" id="pcm_408">
+                <mutation name="StopLocation" />
+                <field name="PROCNAME">StopLocation</field>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_413" x="5440" y="740">
+    <mutation component_type="Clock" instance_name="Clock1" event_name="Timer" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Clock1</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_410">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="component_set_get" id="pcm_412">
+            <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">LocationLabel</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="pcm_411">
+                <field name="TEXT">No location received. Turn on device location and try again, or save without it.</field>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_421" x="5440" y="1440">
+    <mutation component_type="Form" instance_name="Screen1" event_name="PermissionDenied" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Screen1</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_414">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="component_set_get" id="pcm_416">
+            <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">LocationLabel</field>
+            <field name="PROP">Text</field>
+            <value name="VALUE">
+              <block type="text" id="pcm_415">
+                <field name="TEXT">Permission denied. You can still save a record without an attachment.</field>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="pcm_420">
+                <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Notice</field>
+                <value name="ARG0">
+                  <block type="text_join" id="pcm_419">
+                    <mutation items="2" />
+                    <value name="ADD0">
+                      <block type="text" id="pcm_417">
+                        <field name="TEXT">Permission denied: </field>
+                      </block>
+                    </value>
+                    <value name="ADD1">
+                      <block type="lexical_variable_get" id="pcm_418">
+                        <field name="VAR">permissionName</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_448" x="5440" y="2140">
+    <mutation component_type="ImagePicker" instance_name="PhotoPicker" event_name="AfterPicking" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">PhotoPicker</field>
+    <statement name="DO">
+      <block type="lexical_variable_set" id="pcm_426">
+        <field name="VAR">global photoFilename</field>
+        <value name="VALUE">
+          <block type="text_join" id="pcm_425">
+            <mutation items="3" />
+            <value name="ADD0">
+              <block type="text" id="pcm_422">
+                <field name="TEXT">photos/</field>
+              </block>
+            </value>
+            <value name="ADD1">
+              <block type="component_method" id="pcm_423">
+                <mutation component_type="Clock" instance_name="Clock1" method_name="SystemTime" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Clock1</field>
+              </block>
+            </value>
+            <value name="ADD2">
+              <block type="text" id="pcm_424">
+                <field name="TEXT">.jpg</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="controls_if" id="pcm_447">
+            <mutation elseif="0" else="1" />
+            <value name="IF0">
+              <block type="component_method" id="pcm_438">
+                <mutation component_type="File" instance_name="ImageFiles" method_name="CopyFile" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">ImageFiles</field>
+                <value name="ARG0">
+                  <block type="helpers_dropdown" id="pcm_427">
+                    <mutation key="FileScope" />
+                    <field name="OPTION">Shared</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text_replace_all" id="pcm_435">
+                    <value name="TEXT">
+                      <block type="text_join" id="pcm_430">
+                        <mutation items="2" />
+                        <value name="ADD0">
+                          <block type="text" id="pcm_428">
+                            <field name="TEXT">file://</field>
+                          </block>
+                        </value>
+                        <value name="ADD1">
+                          <block type="component_set_get" id="pcm_429">
+                            <mutation component_type="ImagePicker" instance_name="PhotoPicker" property_name="Selection" set_or_get="get" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">PhotoPicker</field>
+                            <field name="PROP">Selection</field>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="SEGMENT">
+                      <block type="component_method" id="pcm_433">
+                        <mutation component_type="File" instance_name="ImageFiles" method_name="MakeFullPath" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">ImageFiles</field>
+                        <value name="ARG0">
+                          <block type="helpers_dropdown" id="pcm_431">
+                            <mutation key="FileScope" />
+                            <field name="OPTION">Shared</field>
+                          </block>
+                        </value>
+                        <value name="ARG1">
+                          <block type="text" id="pcm_432">
+                            <field name="TEXT" />
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <value name="REPLACEMENT">
+                      <block type="text" id="pcm_434">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="ARG2">
+                  <block type="helpers_dropdown" id="pcm_436">
+                    <mutation key="FileScope" />
+                    <field name="OPTION">Private</field>
+                  </block>
+                </value>
+                <value name="ARG3">
+                  <block type="lexical_variable_get" id="pcm_437">
+                    <field name="VAR">global photoFilename</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="lexical_variable_set" id="pcm_442">
+                <field name="VAR">global photo</field>
+                <value name="VALUE">
+                  <block type="component_method" id="pcm_441">
+                    <mutation component_type="File" instance_name="ImageFiles" method_name="MakeFullPath" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">ImageFiles</field>
+                    <value name="ARG0">
+                      <block type="helpers_dropdown" id="pcm_439">
+                        <mutation key="FileScope" />
+                        <field name="OPTION">Private</field>
+                      </block>
+                    </value>
+                    <value name="ARG1">
+                      <block type="lexical_variable_get" id="pcm_440">
+                        <field name="VAR">global photoFilename</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <next>
+                  <block type="component_set_get" id="pcm_444">
+                    <mutation component_type="Image" instance_name="RecordImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                    <field name="COMPONENT_SELECTOR">RecordImage</field>
+                    <field name="PROP">Picture</field>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="pcm_443">
+                        <field name="VAR">global photo</field>
+                      </block>
+                    </value>
+                  </block>
+                </next>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="component_method" id="pcm_446">
+                <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Notice</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_445">
+                    <field name="TEXT">Could not save the image. Try another image or save without it.</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_460" x="5440" y="2840">
+    <mutation component_type="Button" instance_name="ClearAttachmentsButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">ClearAttachmentsButton</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_449">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="lexical_variable_set" id="pcm_451">
+            <field name="VAR">global photo</field>
+            <value name="VALUE">
+              <block type="text" id="pcm_450">
+                <field name="TEXT" />
+              </block>
+            </value>
+            <next>
+              <block type="lexical_variable_set" id="pcm_453">
+                <field name="VAR">global photoFilename</field>
+                <value name="VALUE">
+                  <block type="text" id="pcm_452">
+                    <field name="TEXT" />
+                  </block>
+                </value>
+                <next>
+                  <block type="lexical_variable_set" id="pcm_455">
+                    <field name="VAR">global location</field>
+                    <value name="VALUE">
+                      <block type="text" id="pcm_454">
+                        <field name="TEXT" />
+                      </block>
+                    </value>
+                    <next>
+                      <block type="component_set_get" id="pcm_457">
+                        <mutation component_type="Image" instance_name="RecordImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                        <field name="COMPONENT_SELECTOR">RecordImage</field>
+                        <field name="PROP">Picture</field>
+                        <value name="VALUE">
+                          <block type="text" id="pcm_456">
+                            <field name="TEXT">car.png</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="component_set_get" id="pcm_459">
+                            <mutation component_type="Label" instance_name="LocationLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                            <field name="COMPONENT_SELECTOR">LocationLabel</field>
+                            <field name="PROP">Text</field>
+                            <value name="VALUE">
+                              <block type="text" id="pcm_458">
+                                <field name="TEXT">No location attached.</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="procedures_defnoreturn" id="pcm_506" x="5440" y="3540">
+    <mutation>
+      <arg name="entry" />
+    </mutation>
+    <field name="NAME">ShowDetail</field>
+    <statement name="STACK">
+      <block type="component_set_get" id="pcm_491">
+        <mutation component_type="Label" instance_name="DetailLabel" property_name="Text" set_or_get="set" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">DetailLabel</field>
+        <field name="PROP">Text</field>
+        <value name="VALUE">
+          <block type="text_join" id="pcm_490">
+            <mutation items="13" />
+            <value name="ADD0">
+              <block type="lists_select_item" id="pcm_463">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_461">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_462">
+                    <field name="NUM">4</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD1">
+              <block type="text" id="pcm_464">
+                <field name="TEXT"> / </field>
+              </block>
+            </value>
+            <value name="ADD2">
+              <block type="lists_select_item" id="pcm_467">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_465">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_466">
+                    <field name="NUM">3</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD3">
+              <block type="text" id="pcm_468">
+                <field name="TEXT">
+Mileage: </field>
+              </block>
+            </value>
+            <value name="ADD4">
+              <block type="lists_select_item" id="pcm_471">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_469">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_470">
+                    <field name="NUM">5</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD5">
+              <block type="text" id="pcm_472">
+                <field name="TEXT"> mi
+Description: </field>
+              </block>
+            </value>
+            <value name="ADD6">
+              <block type="lists_select_item" id="pcm_475">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_473">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_474">
+                    <field name="NUM">6</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD7">
+              <block type="text" id="pcm_476">
+                <field name="TEXT">
+Cost: $</field>
+              </block>
+            </value>
+            <value name="ADD8">
+              <block type="math_format_as_decimal" id="pcm_481">
+                <value name="NUM">
+                  <block type="lists_select_item" id="pcm_479">
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="pcm_477">
+                        <field name="VAR">entry</field>
+                      </block>
+                    </value>
+                    <value name="NUM">
+                      <block type="math_number" id="pcm_478">
+                        <field name="NUM">7</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="PLACES">
+                  <block type="math_number" id="pcm_480">
+                    <field name="NUM">2</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD9">
+              <block type="text" id="pcm_482">
+                <field name="TEXT">
+Notes: </field>
+              </block>
+            </value>
+            <value name="ADD10">
+              <block type="lists_select_item" id="pcm_485">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_483">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_484">
+                    <field name="NUM">8</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <value name="ADD11">
+              <block type="text" id="pcm_486">
+                <field name="TEXT">
+Location: </field>
+              </block>
+            </value>
+            <value name="ADD12">
+              <block type="lists_select_item" id="pcm_489">
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_487">
+                    <field name="VAR">entry</field>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_488">
+                    <field name="NUM">9</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </value>
+        <next>
+          <block type="controls_if" id="pcm_503">
+            <mutation elseif="0" else="1" />
+            <value name="IF0">
+              <block type="logic_compare" id="pcm_496">
+                <field name="OP">EQ</field>
+                <value name="A">
+                  <block type="lists_select_item" id="pcm_494">
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="pcm_492">
+                        <field name="VAR">entry</field>
+                      </block>
+                    </value>
+                    <value name="NUM">
+                      <block type="math_number" id="pcm_493">
+                        <field name="NUM">10</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="B">
+                  <block type="text" id="pcm_495">
+                    <field name="TEXT" />
+                  </block>
+                </value>
+              </block>
+            </value>
+            <statement name="DO0">
+              <block type="component_set_get" id="pcm_498">
+                <mutation component_type="Image" instance_name="DetailImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">DetailImage</field>
+                <field name="PROP">Picture</field>
+                <value name="VALUE">
+                  <block type="text" id="pcm_497">
+                    <field name="TEXT">car.png</field>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <statement name="ELSE">
+              <block type="component_set_get" id="pcm_502">
+                <mutation component_type="Image" instance_name="DetailImage" property_name="Picture" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">DetailImage</field>
+                <field name="PROP">Picture</field>
+                <value name="VALUE">
+                  <block type="lists_select_item" id="pcm_501">
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="pcm_499">
+                        <field name="VAR">entry</field>
+                      </block>
+                    </value>
+                    <value name="NUM">
+                      <block type="math_number" id="pcm_500">
+                        <field name="NUM">10</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </statement>
+            <next>
+              <block type="component_set_get" id="pcm_505">
+                <mutation component_type="Button" instance_name="DeleteRecordButton" property_name="Enabled" set_or_get="set" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">DeleteRecordButton</field>
+                <field name="PROP">Enabled</field>
+                <value name="VALUE">
+                  <block type="logic_boolean" id="pcm_504">
+                    <field name="BOOL">TRUE</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_517" x="5440" y="4240">
+    <mutation component_type="ListView" instance_name="RecordsList" event_name="AfterPicking" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">RecordsList</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_516">
+        <mutation elseif="0" else="0" />
+        <value name="IF0">
+          <block type="math_compare" id="pcm_509">
+            <field name="OP">GT</field>
+            <value name="A">
+              <block type="component_set_get" id="pcm_507">
+                <mutation component_type="ListView" instance_name="RecordsList" property_name="SelectionIndex" set_or_get="get" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">RecordsList</field>
+                <field name="PROP">SelectionIndex</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="pcm_508">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="pcm_511">
+            <field name="VAR">global recordIndex</field>
+            <value name="VALUE">
+              <block type="component_set_get" id="pcm_510">
+                <mutation component_type="ListView" instance_name="RecordsList" property_name="SelectionIndex" set_or_get="get" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">RecordsList</field>
+                <field name="PROP">SelectionIndex</field>
+              </block>
+            </value>
+            <next>
+              <block type="procedures_callnoreturn" id="pcm_515">
+                <mutation name="ShowDetail">
+                  <arg name="arg0" />
+                </mutation>
+                <field name="PROCNAME">ShowDetail</field>
+                <value name="ARG0">
+                  <block type="lists_select_item" id="pcm_514">
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="pcm_512">
+                        <field name="VAR">global filtered</field>
+                      </block>
+                    </value>
+                    <value name="NUM">
+                      <block type="lexical_variable_get" id="pcm_513">
+                        <field name="VAR">global recordIndex</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_534" x="5440" y="4940">
+    <mutation component_type="Button" instance_name="DeleteRecordButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">DeleteRecordButton</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_533">
+        <mutation elseif="0" else="0" />
+        <value name="IF0">
+          <block type="math_compare" id="pcm_520">
+            <field name="OP">GT</field>
+            <value name="A">
+              <block type="lexical_variable_get" id="pcm_518">
+                <field name="VAR">global recordIndex</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="math_number" id="pcm_519">
+                <field name="NUM">0</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="pcm_526">
+            <field name="VAR">global pendingDelete</field>
+            <value name="VALUE">
+              <block type="lists_select_item" id="pcm_525">
+                <value name="LIST">
+                  <block type="lists_select_item" id="pcm_523">
+                    <value name="LIST">
+                      <block type="lexical_variable_get" id="pcm_521">
+                        <field name="VAR">global filtered</field>
+                      </block>
+                    </value>
+                    <value name="NUM">
+                      <block type="lexical_variable_get" id="pcm_522">
+                        <field name="VAR">global recordIndex</field>
+                      </block>
+                    </value>
+                  </block>
+                </value>
+                <value name="NUM">
+                  <block type="math_number" id="pcm_524">
+                    <field name="NUM">1</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+            <next>
+              <block type="component_method" id="pcm_532">
+                <mutation component_type="Notifier" instance_name="Notice" method_name="ShowChooseDialog" is_generic="false" />
+                <field name="COMPONENT_SELECTOR">Notice</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_527">
+                    <field name="TEXT">Delete this record permanently?</field>
+                  </block>
+                </value>
+                <value name="ARG1">
+                  <block type="text" id="pcm_528">
+                    <field name="TEXT">Confirm deletion</field>
+                  </block>
+                </value>
+                <value name="ARG2">
+                  <block type="text" id="pcm_529">
+                    <field name="TEXT">Delete</field>
+                  </block>
+                </value>
+                <value name="ARG3">
+                  <block type="text" id="pcm_530">
+                    <field name="TEXT">Cancel</field>
+                  </block>
+                </value>
+                <value name="ARG4">
+                  <block type="logic_boolean" id="pcm_531">
+                    <field name="BOOL">FALSE</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_561" x="5440" y="5640">
+    <mutation component_type="Notifier" instance_name="Notice" event_name="AfterChoosing" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Notice</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_560">
+        <mutation elseif="0" else="0" />
+        <value name="IF0">
+          <block type="logic_compare" id="pcm_537">
+            <field name="OP">EQ</field>
+            <value name="A">
+              <block type="lexical_variable_get" id="pcm_535">
+                <field name="VAR">choice</field>
+              </block>
+            </value>
+            <value name="B">
+              <block type="text" id="pcm_536">
+                <field name="TEXT">Delete</field>
+              </block>
+            </value>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="lexical_variable_set" id="pcm_539">
+            <field name="VAR">global rows</field>
+            <value name="VALUE">
+              <block type="lists_create_with" id="pcm_538">
+                <mutation items="0" />
+              </block>
+            </value>
+            <next>
+              <block type="controls_forEach" id="pcm_551">
+                <field name="VAR">entry</field>
+                <value name="LIST">
+                  <block type="lexical_variable_get" id="pcm_540">
+                    <field name="VAR">global records</field>
+                  </block>
+                </value>
+                <statement name="DO">
+                  <block type="controls_if" id="pcm_550">
+                    <mutation elseif="0" else="0" />
+                    <value name="IF0">
+                      <block type="logic_negate" id="pcm_546">
+                        <value name="BOOL">
+                          <block type="logic_compare" id="pcm_545">
+                            <field name="OP">EQ</field>
+                            <value name="A">
+                              <block type="lists_select_item" id="pcm_543">
+                                <value name="LIST">
+                                  <block type="lexical_variable_get" id="pcm_541">
+                                    <field name="VAR">entry</field>
+                                  </block>
+                                </value>
+                                <value name="NUM">
+                                  <block type="math_number" id="pcm_542">
+                                    <field name="NUM">1</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <value name="B">
+                              <block type="lexical_variable_get" id="pcm_544">
+                                <field name="VAR">global pendingDelete</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                      </block>
+                    </value>
+                    <statement name="DO0">
+                      <block type="lists_add_items" id="pcm_549">
+                        <mutation items="1" />
+                        <value name="LIST">
+                          <block type="lexical_variable_get" id="pcm_547">
+                            <field name="VAR">global rows</field>
+                          </block>
+                        </value>
+                        <value name="ITEM0">
+                          <block type="lexical_variable_get" id="pcm_548">
+                            <field name="VAR">entry</field>
+                          </block>
+                        </value>
+                      </block>
+                    </statement>
+                  </block>
+                </statement>
+                <next>
+                  <block type="lexical_variable_set" id="pcm_553">
+                    <field name="VAR">global records</field>
+                    <value name="VALUE">
+                      <block type="lexical_variable_get" id="pcm_552">
+                        <field name="VAR">global rows</field>
+                      </block>
+                    </value>
+                    <next>
+                      <block type="lexical_variable_set" id="pcm_555">
+                        <field name="VAR">global pendingDelete</field>
+                        <value name="VALUE">
+                          <block type="math_number" id="pcm_554">
+                            <field name="NUM">0</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="procedures_callnoreturn" id="pcm_556">
+                            <mutation name="Persist" />
+                            <field name="PROCNAME">Persist</field>
+                            <next>
+                              <block type="procedures_callnoreturn" id="pcm_557">
+                                <mutation name="Refresh" />
+                                <field name="PROCNAME">Refresh</field>
+                                <next>
+                                  <block type="component_set_get" id="pcm_559">
+                                    <mutation component_type="Label" instance_name="StatusLabel" property_name="Text" set_or_get="set" is_generic="false" />
+                                    <field name="COMPONENT_SELECTOR">StatusLabel</field>
+                                    <field name="PROP">Text</field>
+                                    <value name="VALUE">
+                                      <block type="text" id="pcm_558">
+                                        <field name="TEXT">Record deleted.</field>
+                                      </block>
+                                    </value>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_566" x="5440" y="6340">
+    <mutation component_type="Button" instance_name="AboutButton" event_name="Click" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">AboutButton</field>
+    <statement name="DO">
+      <block type="component_method" id="pcm_565">
+        <mutation component_type="Notifier" instance_name="Notice" method_name="ShowMessageDialog" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">Notice</field>
+        <value name="ARG0">
+          <block type="text" id="pcm_562">
+            <field name="TEXT">Project Car Maintenance 1.0
+Alexander Carvajal / COM-437
+
+Add a vehicle, save records, then tap a history row for details. Costs use USD.
+
+All records stay on this device. Location capture is optional and stops after a fix or 20 seconds. Image attachments are copied to private app storage. Uninstalling the app clears its data. There is no cloud backup.
+
+Parts notes do not certify compatibility. Verify fitment before installation.</field>
+          </block>
+        </value>
+        <value name="ARG1">
+          <block type="text" id="pcm_563">
+            <field name="TEXT">Help and privacy</field>
+          </block>
+        </value>
+        <value name="ARG2">
+          <block type="text" id="pcm_564">
+            <field name="TEXT">OK</field>
+          </block>
+        </value>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_570" x="7240" y="40">
+    <mutation component_type="Clock" instance_name="ChartClock" event_name="Timer" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">ChartClock</field>
+    <statement name="DO">
+      <block type="component_set_get" id="pcm_568">
+        <mutation component_type="Clock" instance_name="ChartClock" property_name="TimerEnabled" set_or_get="set" is_generic="false" />
+        <field name="COMPONENT_SELECTOR">ChartClock</field>
+        <field name="PROP">TimerEnabled</field>
+        <value name="VALUE">
+          <block type="logic_boolean" id="pcm_567">
+            <field name="BOOL">FALSE</field>
+          </block>
+        </value>
+        <next>
+          <block type="procedures_callnoreturn" id="pcm_569">
+            <mutation name="DrawChart" />
+            <field name="PROCNAME">DrawChart</field>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_578" x="7240" y="740">
+    <mutation component_type="Form" instance_name="Screen1" event_name="BackPressed" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Screen1</field>
+    <statement name="DO">
+      <block type="controls_if" id="pcm_577">
+        <mutation elseif="0" else="1" />
+        <value name="IF0">
+          <block type="component_set_get" id="pcm_571">
+            <mutation component_type="VerticalArrangement" instance_name="GaragePanel" property_name="Visible" set_or_get="get" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">GaragePanel</field>
+            <field name="PROP">Visible</field>
+          </block>
+        </value>
+        <statement name="DO0">
+          <block type="procedures_callnoreturn" id="pcm_572">
+            <mutation name="StopLocation" />
+            <field name="PROCNAME">StopLocation</field>
+            <next>
+              <block type="controls_closeApplication" id="pcm_573" />
+            </next>
+          </block>
+        </statement>
+        <statement name="ELSE">
+          <block type="procedures_callnoreturn" id="pcm_574">
+            <mutation name="StopLocation" />
+            <field name="PROCNAME">StopLocation</field>
+            <next>
+              <block type="procedures_callnoreturn" id="pcm_576">
+                <mutation name="SwitchView">
+                  <arg name="arg0" />
+                </mutation>
+                <field name="PROCNAME">SwitchView</field>
+                <value name="ARG0">
+                  <block type="text" id="pcm_575">
+                    <field name="TEXT">garage</field>
+                  </block>
+                </value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+    </statement>
+  </block>
+  <block type="component_event" id="pcm_584" x="7240" y="1440">
+    <mutation component_type="Form" instance_name="Screen1" event_name="ErrorOccurred" is_generic="false" />
+    <field name="COMPONENT_SELECTOR">Screen1</field>
+    <statement name="DO">
+      <block type="procedures_callnoreturn" id="pcm_579">
+        <mutation name="StopLocation" />
+        <field name="PROCNAME">StopLocation</field>
+        <next>
+          <block type="component_method" id="pcm_583">
+            <mutation component_type="Notifier" instance_name="Notice" method_name="ShowAlert" is_generic="false" />
+            <field name="COMPONENT_SELECTOR">Notice</field>
+            <value name="ARG0">
+              <block type="text_join" id="pcm_582">
+                <mutation items="2" />
+                <value name="ADD0">
+                  <block type="text" id="pcm_580">
+                    <field name="TEXT">Unable to complete this action: </field>
+                  </block>
+                </value>
+                <value name="ADD1">
+                  <block type="lexical_variable_get" id="pcm_581">
+                    <field name="VAR">message</field>
+                  </block>
+                </value>
+              </block>
+            </value>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+  <yacodeblocks ya_version="240" language_version="41" />
+</xml>
