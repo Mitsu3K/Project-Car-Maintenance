@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="730" viewBox="0 0 1500 730"><rect width="1500" height="730" fill="white"/>
+<rect x="35" y="25" width="420" height="640" rx="25" fill="white" stroke="#142D40" stroke-width="4"/>
+<rect x="39" y="60" width="412" height="85" fill="#142D40"/><text x="59" y="113" font-family="Arial" font-size="27" fill="white">My vehicles</text>
+<rect x="59" y="188" width="372" height="78" fill="#F0F3F4"/><text x="72" y="238" font-family="Arial" font-size="23" fill="#142D40">1991 Mitsubishi 3000GT</text>
+<rect x="59" y="296" width="372" height="78" fill="#F0F3F4"/><text x="72" y="346" font-family="Arial" font-size="23" fill="#142D40">Mileage: 30,000 mi</text>
+<rect x="59" y="404" width="372" height="78" fill="#F0F3F4"/><text x="72" y="454" font-family="Arial" font-size="23" fill="#142D40">Open vehicle</text>
+<rect x="59" y="512" width="372" height="78" fill="#D5E4DE"/><text x="72" y="562" font-family="Arial" font-size="23" fill="#142D40">Add vehicle</text>
+<rect x="535" y="25" width="420" height="640" rx="25" fill="white" stroke="#142D40" stroke-width="4"/>
+<rect x="539" y="60" width="412" height="85" fill="#142D40"/><text x="559" y="113" font-family="Arial" font-size="27" fill="white">Vehicle details</text>
+<rect x="559" y="188" width="372" height="78" fill="#F0F3F4"/><text x="572" y="238" font-family="Arial" font-size="23" fill="#142D40">Maintenance history</text>
+<rect x="559" y="296" width="372" height="78" fill="#F0F3F4"/><text x="572" y="346" font-family="Arial" font-size="23" fill="#142D40">Parts list</text>
+<rect x="559" y="404" width="372" height="78" fill="#F0F3F4"/><text x="572" y="454" font-family="Arial" font-size="23" fill="#142D40">Add maintenance</text>
+<rect x="559" y="512" width="372" height="78" fill="#D5E4DE"/><text x="572" y="562" font-family="Arial" font-size="23" fill="#142D40">Add part</text>
+<rect x="1035" y="25" width="420" height="640" rx="25" fill="white" stroke="#142D40" stroke-width="4"/>
+<rect x="1039" y="60" width="412" height="85" fill="#142D40"/><text x="1059" y="113" font-family="Arial" font-size="27" fill="white">Add maintenance</text>
+<rect x="1059" y="188" width="372" height="78" fill="#F0F3F4"/><text x="1072" y="238" font-family="Arial" font-size="23" fill="#142D40">Date and mileage</text>
+<rect x="1059" y="296" width="372" height="78" fill="#F0F3F4"/><text x="1072" y="346" font-family="Arial" font-size="23" fill="#142D40">Description</text>
+<rect x="1059" y="404" width="372" height="78" fill="#F0F3F4"/><text x="1072" y="454" font-family="Arial" font-size="23" fill="#142D40">Cost</text>
+<rect x="1059" y="512" width="372" height="78" fill="#D5E4DE"/><text x="1072" y="562" font-family="Arial" font-size="23" fill="#142D40">Save record</text>
+<text x="35" y="718" font-family="Arial" font-size="23" fill="#555555">Original wireframes with sample data. These are design illustrations, not app screenshots.</text></svg>
